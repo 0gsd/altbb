@@ -1,0 +1,23 @@
+{
+  "page": "body",
+  "mast": "header.wp-block-template-part",
+  "brand": ".wp-block-site-title a",
+  "tagline": ".wp-block-site-tagline",
+  "nav": ".wp-block-navigation",
+  "main": "main",
+  "section": "main > .wp-block-group, main > .wp-block-query",
+  "headline": "h1.wp-block-post-title, main h1.wp-block-heading:first-of-type",
+  "heading": ".wp-block-query-title, h2.wp-block-heading.has-large-font-size",
+  "list": ".wp-block-post-template",
+  "card": ".wp-block-post-template > .wp-block-post",
+  "title": ".wp-block-post-template .wp-block-post-title",
+  "text": ".wp-block-post-excerpt",
+  "meta": ".wp-block-post-date, .wp-block-post-author-name",
+  "tag": ".wp-block-post-template .wp-block-post-terms",
+  "prose": ".wp-block-post-content:not(.wp-block-post *)",
+  "button": ".wp-block-button__link, .wp-block-search__button",
+  "field": ".wp-block-search__input",
+  "quote": ".wp-block-quote",
+  "code": "pre.wp-block-code",
+  "foot": "footer.wp-block-template-part"
+}

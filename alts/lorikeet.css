@@ -1,0 +1,38 @@
+/* AltBB ALT
+   id: lorikeet
+   name: Lorikeet
+   by: CompelX
+   about: Mint, magenta, cyan and no regrets. Outlines you could trip on.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="lorikeet"] {
+  --abb-bg: #b9f3d8; --abb-surface: #fffdf7; --abb-ink: #0b0a09; --abb-muted: #5b4738; --abb-line: #0b0a09;
+  --abb-primary: #1c3fe6; --abb-on-primary: #ffffff; --abb-secondary: #3a2212; --abb-on-secondary: #b9f3d8;
+  --abb-a1: #00b4f0; --abb-on-a1: #0b0a09; --abb-a2: #ff2a93; --abb-on-a2: #0b0a09; --abb-a3: #ffe500; --abb-on-a3: #0b0a09;
+  --abb-link: #1c3fe6;
+  --abb-font-body: Archivo, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --abb-weight-display: 900; --abb-weight-label: 800; --abb-tracking-display: -0.045em; --abb-leading-display: 0.9; --abb-case-label: uppercase; --abb-tracking-label: 0.05em; --abb-size-label: 0.8rem;
+  --abb-border: 3px solid var(--abb-line); --abb-radius: 28px 8px 28px 8px; --abb-shadow: 8px 8px 0 var(--abb-line); --abb-gap: 2.25rem; --abb-size-title: 1.6rem;
+  --abb-box-border: 3px solid #0b0a09; --abb-box-rule: 3px solid #0b0a09; --abb-box-radius: 17px; --abb-box-shadow: 3px 3px 0 #0b0a09; --abb-box-bg: #fffdf7; --abb-box-font: 800 14px/1 Archivo, sans-serif; --abb-box-hot: #ffe500; --abb-box-on-hot: #0b0a09;
+
+  & [data-abb~="page"] { background: var(--abb-bg) radial-gradient(circle, #1c3fe62b 1.5px, transparent 2px) 0 0 / 13px 13px; }
+  & [data-abb~="mast"] { padding-top: calc(1.2rem + 10px); padding-bottom: calc(1.1rem + 12px);
+    &::before { /* a printer's color bar */ content: ""; position: absolute; inset: 0 0 auto; height: 10px; border-bottom: var(--abb-border); box-sizing: content-box; background: linear-gradient(90deg, var(--abb-a1) 25%, var(--abb-a2) 25% 50%, var(--abb-a3) 50% 75%, var(--abb-ink) 75%); }
+    &::after { /* zigzag */ content: ""; position: absolute; inset: auto 0 0; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 10.500 6 1.500l6 9 6-9 6 9' fill='none' stroke='%230b0a09' stroke-width='3'/%3E%3C/svg%3E") repeat-x; } }
+  & :is([data-abb~="brand"], [data-abb~="headline"]) { text-transform: uppercase; /* plates slightly out of register */ text-shadow: -0.035em 0 0 var(--abb-a1), 0.035em 0.02em 0 var(--abb-a2), 0 0.045em 0 var(--abb-a3); }
+  & [data-abb~="lede"] { width: fit-content; padding: 0.6rem 1.05rem; color: var(--abb-on-secondary); background: var(--abb-secondary); font-weight: 700; font-size: 1.1rem; border: var(--abb-border); border-radius: 5px 20px 5px 20px; box-shadow: 5px 5px 0 var(--abb-ink); rotate: -0.8deg; }
+  & [data-abb~="heading"] { width: fit-content; padding: 0.3em 0.6em; color: var(--abb-on-a3); background: var(--abb-a3); border: var(--abb-border); border-radius: 5px 16px 5px 16px; rotate: -1.5deg; }
+  & [data-abb~="card"] { transition: translate 0.15s, box-shadow 0.15s; &:nth-child(3n + 2) { border-radius: 8px 28px 8px 28px; box-shadow: 8px 8px 0 var(--abb-secondary); } &:nth-child(3n) { border-radius: 28px 28px 8px 28px; box-shadow: 8px 8px 0 var(--abb-primary); } &:hover { translate: -3px -3px; box-shadow: 11px 11px 0 var(--abb-a2); } }
+  & [data-abb~="tag"] { position: absolute; top: -0.9rem; right: 1rem; margin: 0; padding: 0.4em 0.8em; rotate: 2deg; border: 2.5px solid var(--abb-ink); border-radius: 999px; }
+  & [data-abb~="card"]:nth-child(3n + 2) [data-abb~="tag"] { background: var(--abb-a1); } & [data-abb~="card"]:nth-child(3n) [data-abb~="tag"] { background: var(--abb-a2); }
+  & [data-abb~="button"] { border-radius: 999px; box-shadow: 4px 4px 0 var(--abb-ink); background: radial-gradient(ellipse 46% 34% at 24% 18%, #ffffffb0, #fff0 100%), var(--abb-primary); font-size: 0.95rem; &:hover { filter: none; translate: -2px -2px; box-shadow: 6px 6px 0 var(--abb-a2); } }
+  & [data-abb~="quiet"] { background: var(--abb-surface); }
+  & [data-abb~="prose"], & form { padding: clamp(1.25rem, 4vw, 2.2rem); background: var(--abb-surface); border: var(--abb-border); border-radius: 34px 10px 34px 10px; box-shadow: 10px 10px 0 var(--abb-secondary); }
+  & [data-abb~="prose"] { max-width: 46rem; } & [data-abb~="field"] { background: #fff; }
+  & [data-abb~="quote"] { border-left: 6px solid var(--abb-a2); } & [data-abb~="note"] { border-radius: 5px 20px 5px 20px; } & [data-abb~="code"] { border-radius: 12px; }
+  & [data-abb~="media"] { border-radius: 14px 4px 14px 4px; }
+
+  & [data-abb~="art"] { background-image: url("art/lorikeet.svg"); }
+}

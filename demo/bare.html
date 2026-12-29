@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AltBB on a page that has its own design</title>
+<style>
+  /* the site's own look, which AltBB leaves alone until somebody picks an ALT */
+  body { margin: 0; font: 17px/1.6 Georgia, serif; color: #222; background: #fafafa; }
+  .site-header, .wrap { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+  .site-header { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px solid #ccc; }
+  .post { margin: 1.5rem 0; }
+</style>
+<script>
+  // no data-abb anywhere in this page: the hooks are named by selector
+  window.AltBBHooks = {
+    page: "body", mast: ".site-header", brand: ".site-title", nav: ".site-nav",
+    section: ".wrap", heading: ".wrap > h1", list: ".posts", card: ".post", title: ".post h2", text: ".post p", meta: ".post time"
+  };
+</script>
+<script src="../altbb.js" data-own="House look" data-place=".site-header" data-exclude="coot teal" data-remember="session"></script>
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="#">Somebody's Blog</a><nav class="site-nav"><ul><li><a href="#">About</a></li></ul></nav></header>
+<div class="wrap"><h1>Recent posts</h1><div class="posts">
+  <article class="post"><h2><a href="#">I moved the couch</a></h2><p>It was over there. Now it's over here.</p><time datetime="2026-12-01">December 1</time></article>
+  <article class="post"><h2><a href="#">I moved it back</a></h2><p>I don't want to talk about it.</p><time datetime="2026-12-02">December 2</time></article>
+</div></div>
+</body>
+</html>

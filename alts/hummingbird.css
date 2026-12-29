@@ -1,0 +1,39 @@
+/* AltBB ALT
+   id: hummingbird
+   name: Hummingbird
+   by: CompelX
+   about: A warehouse flyer with the volume all the way up.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Anybody"; src: url("../fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Syncopate"; src: url("../fonts/syncopate-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html[data-alt="hummingbird"] {
+  --abb-bg: #07060b; --abb-surface: #110d1c; --abb-ink: #f1eeff; --abb-muted: #b7aed6; --abb-line: #4a2f8f;
+  --abb-primary: #c6ff1a; --abb-on-primary: #07060b; --abb-secondary: #2a1160; --abb-on-secondary: #f1eeff;
+  --abb-a1: #7b2cff; --abb-on-a1: #ffffff; --abb-a2: #ff5a1f; --abb-on-a2: #07060b; --abb-a3: #c6ff1a; --abb-on-a3: #07060b;
+  --abb-link: #c6ff1a;
+  --abb-font-body: "Space Mono", ui-monospace, monospace; --abb-font-display: Anybody, "Arial Black", sans-serif; --abb-font-label: Syncopate, "Arial Black", sans-serif; --abb-font-code: var(--abb-font-body);
+  --abb-weight-display: 900; --abb-weight-label: 700; --abb-tracking-display: -0.02em; --abb-leading-display: 0.95; --abb-size-body: 1rem; --abb-size-label: 0.75rem; --abb-leading: 1.6; --abb-tracking-label: -0.03em; --abb-case-label: uppercase;
+  --abb-size-headline: clamp(2.2rem, 7.6vw, 6.4rem); --abb-size-title: 1.3rem; --abb-border: 1.5px solid var(--abb-line); --abb-radius: 14px;
+  --abb-box-border: 1.5px solid #c6ff1a; --abb-box-rule: 1.5px solid #c6ff1a; --abb-box-ink: #c6ff1a; --abb-box-bg: #07060b; --abb-box-radius: 14px; --abb-box-font: 700 13px/1 "Space Mono", monospace; --abb-box-hot: #c6ff1a; --abb-box-on-hot: #07060b;
+  --heat: linear-gradient(100deg, #c6ff1a, #ffb01f 32%, #ff5a1f 52%, #ff4fb0 74%, #b58cff);
+  color-scheme: dark;
+
+  & [data-abb~="page"] { background: radial-gradient(60rem 34rem at 85% 4%, #3b1390 0, transparent 70%), radial-gradient(48rem 34rem at 0 55%, #40130c 0, transparent 70%), var(--abb-bg); }
+  & :is([data-abb~="headline"], [data-abb~="heading"], [data-abb~="brand"], [data-abb~="title"]) { font-stretch: 150%; }
+  & [data-abb~="headline"] { font-size: clamp(2rem, 6vw, 5.2rem); padding-bottom: 0.06em; color: transparent; background: var(--heat); -webkit-background-clip: text; background-clip: text; }
+  & [data-abb~="brand"] { color: var(--abb-primary); }
+  & [data-abb~="hero"]:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+  & [data-abb~="heading"] { &::before { content: "+"; color: var(--abb-primary); margin-right: 0.35em; } }
+  & [data-abb~="card"] { border: 1.5px solid transparent; background: linear-gradient(var(--abb-surface), var(--abb-surface)) padding-box, linear-gradient(140deg, #c6ff1a, #7b2cff 45%, #ff5a1f) border-box; transition: box-shadow 0.2s; &:hover { box-shadow: 0 0 34px #7b2cff99; } }
+  & [data-abb~="button"] { border: 0; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 0.9rem) 100%, 0 100%); font-size: 0.85rem; padding-inline: 1.5em 1.9em; &:hover { filter: none; background: var(--abb-a2); } }
+  & [data-abb~="quiet"] { color: var(--abb-primary); background: #c6ff1a22; &:hover { color: var(--abb-on-a2); } }
+  & [data-abb~="tag"] { border-radius: 999px; padding: 0.55em 0.9em; font-size: 0.65rem; }
+  & [data-abb~="quote"] { border-left: 4px solid var(--abb-primary); color: var(--abb-primary); }
+  & [data-abb~="foot"] { border-top: 0; background: linear-gradient(90deg, #c6ff1a, #ff5a1f, #7b2cff) 0 0 / 100% 3px no-repeat; }
+
+  & [data-abb~="art"] { background-image: url("art/hummingbird.svg"); }
+}

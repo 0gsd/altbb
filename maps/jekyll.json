@@ -1,0 +1,16 @@
+{
+  "page": "body",
+  "mast": ".site-header",
+  "brand": ".site-title",
+  "nav": ".site-nav .nav-items",
+  "main": ".page-content",
+  "section": ".page-content > .wrapper",
+  "headline": ".post-title, .page-heading",
+  "heading": ".post-list-heading",
+  "list": ".post-list",
+  "card": ".post-list > li",
+  "title": ".post-list h3",
+  "meta": ".post-meta",
+  "prose": ".post-content",
+  "foot": ".site-footer .wrapper"
+}

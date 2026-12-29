@@ -1,0 +1,35 @@
+/* AltBB ALT
+   id: shoebill
+   name: Shoebill
+   by: CompelX
+   about: A very serious engraving of whatever this is.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Libre Caslon Display"; src: url("../fonts/libre-caslon-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+
+html[data-alt="shoebill"] {
+  --abb-bg: #f3ecdc; --abb-surface: #fbf7ec; --abb-ink: #15130f; --abb-muted: #57503f; --abb-line: #15130f;
+  --abb-primary: #15130f; --abb-on-primary: #f3ecdc; --abb-secondary: #a9c6d6; --abb-on-secondary: #15130f;
+  --abb-a1: #a9c6d6; --abb-on-a1: #15130f; --abb-a2: #15130f; --abb-on-a2: #f3ecdc; --abb-a3: #a9c6d6; --abb-on-a3: #15130f;
+  --abb-link: #15130f;
+  --abb-font-body: "Libre Caslon Text", Georgia, "Times New Roman", serif; --abb-font-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; --abb-font-label: var(--abb-font-body);
+  --abb-weight-display: 400; --abb-weight-label: 400; --abb-tracking-display: -0.012em; --abb-leading-display: 0.98; --abb-size-headline: clamp(2.8rem, 7.6vw, 6.4rem); --abb-size-heading: clamp(2rem, 4.4vw, 3.3rem); --abb-size-title: 1.7rem; --abb-size-body: 1rem; --abb-size-label: 0.875rem; --abb-leading: 1.6;
+  --abb-border: 1px solid var(--abb-line); --abb-gap: 2.25rem; --abb-card-min: 17rem;
+  --abb-box-border: 1px solid #15130f; --abb-box-rule: 1px solid #15130f; --abb-box-font: 400 14px/1 "Libre Caslon Text", Georgia, serif; --abb-box-hot: #a9c6d6; --abb-box-on-hot: #15130f;
+  --hatch: repeating-linear-gradient(0deg, var(--abb-ink) 0 1px, transparent 1px 3px);
+
+  & [data-abb~="meta"] { font-style: italic; }
+  & [data-abb~="card"] { /* a plate, with an engraver's shadow */
+    border-width: 1px; &::after { content: ""; position: absolute; z-index: -1; inset: 9px -9px -9px 9px; background: var(--hatch); } }
+  & [data-abb~="list"] { isolation: isolate; }
+  & [data-abb~="tag"] { font-style: italic; font-size: 0.9rem; }
+  & [data-abb~="heading"] { &::after { content: ""; display: block; height: 7px; margin-top: 0.45em; background: linear-gradient(var(--abb-ink), var(--abb-ink)) 0 0 / 100% 1px no-repeat, var(--hatch) 0 100% / 100% 4px no-repeat; } }
+  & [data-abb~="button"] { padding-inline: 1.5em; &:hover { filter: none; color: var(--abb-on-a1); background: var(--abb-a1); } }
+  & [data-abb~="prose"] { & > p:first-of-type:not([data-abb])::first-letter { float: left; font: 400 4.1em/0.78 var(--abb-font-display); padding: 0.07em 0.08em 0 0; } }
+  & [data-abb~="quote"] { border: 0; padding: 0; font: italic 400 1.5rem/1.35 var(--abb-font-body); }
+  & [data-abb~="foot"] { border: 0; background: linear-gradient(var(--abb-ink), var(--abb-ink)) 0 0 / 100% 1px no-repeat, var(--hatch) 0 0 / 100% 14px no-repeat; padding-top: calc(14px + 1.8rem); }
+
+  & [data-abb~="art"] { background-image: url("art/shoebill.svg"); }
+}

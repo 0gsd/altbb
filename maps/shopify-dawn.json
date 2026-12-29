@@ -1,0 +1,16 @@
+{
+  "page": "body",
+  "main": "#MainContent",
+  "headline": ".banner__heading",
+  "lede": ".banner__text",
+  "heading": ".title, .main-page-title",
+  "list": ".product-grid, .grid--peek",
+  "card": ".card-wrapper",
+  "title": ".card__heading",
+  "meta": ".price",
+  "tag": ".badge",
+  "button": ".button",
+  "field": ".field__input",
+  "prose": ".rte",
+  "foot": ".footer"
+}

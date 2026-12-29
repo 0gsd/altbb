@@ -1,0 +1,37 @@
+/* AltBB ALT
+   id: fruit-dove
+   name: Fruit Dove
+   by: CompelX
+   about: Deep green, pale pink, and circles until further notice.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="fruit-dove"] {
+  --abb-bg: #0f3d2c; --abb-surface: transparent; --abb-ink: #ffffff; --abb-muted: #f7c6ce; --abb-line: #3e6a58;
+  --abb-primary: #f7c6ce; --abb-on-primary: #0f3d2c; --abb-secondary: #f7c6ce; --abb-on-secondary: #0f3d2c;
+  --abb-a1: #ffffff; --abb-on-a1: #0f3d2c; --abb-a2: #f7c6ce; --abb-on-a2: #0f3d2c; --abb-a3: #f7c6ce; --abb-on-a3: #0f3d2c;
+  --abb-link: #f7c6ce;
+  --abb-font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --abb-weight-display: 650; --abb-tracking-display: -0.035em; --abb-leading-display: 0.98; --abb-size-body: 1.0625rem; --abb-size-title: 1.35rem;
+  --abb-border: 0 solid transparent; --abb-radius: 999px; --abb-card-min: 15rem; --abb-gap: 2.5rem;
+  --abb-box-bg: #f7c6ce; --abb-box-ink: #0f3d2c; --abb-box-border: 0; --abb-box-rule: 1.5px solid #0f3d2c; --abb-box-radius: 17px; --abb-box-font: 600 14px/1 "Hanken Grotesk", sans-serif; --abb-box-hot: #ffffff; --abb-box-on-hot: #0f3d2c;
+  color-scheme: dark;
+
+  & [data-abb~="card"] { padding: 0; border-radius: 0; background: none;
+    &::before { /* one pin per card. The last one got away. */ content: ""; display: block; width: 6.5rem; aspect-ratio: 1; margin-bottom: 1.4rem; border-radius: 50%; background: var(--abb-a2); transition: translate 0.25s; }
+    &:last-child:not(:first-child)::before { background: var(--abb-a1); }
+    &:hover::before { translate: 0.6rem 0; } }
+  & [data-abb~="tag"] { position: absolute; left: 0; top: 0; width: 6.5rem; height: 6.5rem; margin: 0; padding: 0.4rem; display: grid; place-items: center; text-align: center; background: none; font-size: 0.95rem; transition: translate 0.25s; }
+  & [data-abb~="card"]:hover [data-abb~="tag"] { translate: 0.6rem 0; }
+  & [data-abb~="button"] { padding-inline: 1.6em; border: 0; }
+  & [data-abb~="quiet"] { color: var(--abb-ink); box-shadow: inset 0 0 0 1.5px var(--abb-muted); }
+  & [data-abb~="field"] { color: var(--abb-on-primary); background: var(--abb-a1); border-radius: 999px; padding-inline: 1.3em; &::placeholder { color: #456a5b; } }
+  & [data-abb~="quote"] { border: 0; padding: 0; font-size: 1.9rem; font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; color: var(--abb-a2); }
+  & [data-abb~="note"] { border-radius: 1.8rem; padding: 1.3em 1.6em; } & [data-abb~="code"] { border-radius: 1.2rem; padding: 1.2em 1.5em; }
+  & [data-abb~="media"] { border-radius: 2rem; }
+  & [data-abb~="table"] { & th, & td { border-bottom: 1px solid var(--abb-line); } }
+  & [data-abb~="foot"] { color: var(--abb-muted); }
+
+  & [data-abb~="art"] { background-image: url("art/fruit-dove.svg"); }
+}

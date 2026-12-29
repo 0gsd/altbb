@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AltBB Studio: make your own ALT</title>
+<meta name="description" content="Change colors, type and shapes, watch a sample page wear them, and download an ALT for your site.">
+<link rel="icon" href="starter.svg">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="https://altbb.org">AltBB</a> <h1>Studio</h1>
+  <p>Make an ALT. Nothing leaves this page until you say so.</p>
+</header>
+<main>
+  <form id="tools" autocomplete="off" onsubmit="return false">
+    <fieldset><legend>Start</legend>
+      <label>Start from <select id="from"></select></label>
+      <label>Name <input id="name" maxlength="30"></label>
+      <label>Made by <input id="by" maxlength="60" placeholder="You, or whatever you go by"></label>
+      <label>About it, in one sentence <input id="about" maxlength="140"></label>
+    </fieldset>
+    <fieldset><legend>Color</legend><div id="colors"></div></fieldset>
+    <fieldset><legend>Type</legend>
+      <label>Big type <select data-font="font-display"></select></label>
+      <label>Running text <select data-font="font-body"></select></label>
+      <label>Labels and buttons <select data-font="font-label"></select></label>
+      <div class="two">
+        <label>Weight of big type <input type="range" data-set="weight-display" min="300" max="900" step="100"></label>
+        <label>Letter spacing <input type="range" data-set="tracking-display" data-unit="em" min="-0.06" max="0.2" step="0.005"></label>
+        <label>Big type is <select data-set="case-display"><option value="none">As written</option><option value="uppercase">UPPERCASE</option><option value="lowercase">lowercase</option></select></label>
+        <label>Labels are <select data-set="case-label"><option value="none">As written</option><option value="uppercase">UPPERCASE</option><option value="lowercase">lowercase</option></select></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Shape</legend>
+      <div class="two">
+        <label>Corners <input type="range" data-set="radius" data-unit="px" min="0" max="32" step="1"></label>
+        <label>Borders <input type="range" id="border" min="0" max="8" step="0.5"></label>
+        <label>Space between cards <input type="range" data-set="gap" data-unit="rem" min="0" max="4" step="0.25"></label>
+        <label>Card padding <input type="range" data-set="card-pad" data-unit="rem" min="0" max="3" step="0.1"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Thumbnail</legend>
+      <div class="thumb"><img id="thumbpic" alt="Your thumbnail" width="108" height="72"><div><button type="button" id="draw">Draw one from my colors</button><p>Or write your own SVG below.</p></div></div>
+      <label>SVG <textarea id="thumb" rows="4" spellcheck="false"></textarea></label>
+    </fieldset>
+    <fieldset><legend>The CSS</legend>
+      <p id="cssnote">This is the whole ALT. The controls above change it, and you can too. See <a href="https://use.altbb.org/your-own-alt" target="_blank" rel="noopener">what else it can do</a>.</p>
+      <label><span class="off">CSS</span><textarea id="css" rows="22" spellcheck="false" aria-describedby="cssnote"></textarea></label>
+    </fieldset>
+  </form>
+  <section id="stage" aria-label="Preview">
+    <div id="bar">
+      <div role="group" aria-label="Preview width"><button type="button" data-w="" aria-pressed="true">Wide</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
+      <button type="button" id="getcss">Download CSS</button><button type="button" id="getsvg">Download thumbnail</button><button type="button" id="submit" class="go">Submit it to AltBB</button>
+    </div>
+    <div id="check" role="status"></div>
+    <div id="frame"><iframe id="view" title="Sample page wearing your ALT" sandbox="allow-same-origin"></iframe></div>
+  </section>
+</main>
+</body>
+</html>

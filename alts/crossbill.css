@@ -1,0 +1,34 @@
+/* AltBB ALT
+   id: crossbill
+   name: Crossbill
+   by: CompelX
+   about: Knitted, more or less. Two yarns, one accent, no dropped stitches that we know of.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Silkscreen"; src: url("../fonts/silkscreen.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Kumbh Sans"; src: url("../fonts/kumbh-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="crossbill"] {
+  --abb-bg: #f3ebda; --abb-surface: #fbf6ea; --abb-ink: #16264a; --abb-muted: #4c587a; --abb-line: #16264a;
+  --abb-primary: #b3213a; --abb-on-primary: #ffffff; --abb-secondary: #16264a; --abb-on-secondary: #f3ebda;
+  --abb-a1: #16264a; --abb-on-a1: #f3ebda; --abb-a2: #b3213a; --abb-on-a2: #ffffff; --abb-a3: #b3213a; --abb-on-a3: #ffffff;
+  --abb-link: #9b1830;
+  --abb-font-body: "Kumbh Sans", "Century Gothic", sans-serif; --abb-font-display: Silkscreen, "Courier New", monospace;
+  --abb-weight-display: 400; --abb-tracking-display: -0.06em; --abb-leading-display: 1.02; --abb-size-headline: clamp(2.2rem, 6vw, 4.6rem); --abb-size-heading: clamp(1.5rem, 3vw, 2.2rem); --abb-size-title: 1.25rem;
+  --abb-border: 3px solid var(--abb-line);
+  --abb-box-border: 3px solid #16264a; --abb-box-font: 700 14px/1 "Kumbh Sans", sans-serif; --abb-box-hot: #b3213a; --abb-box-on-hot: #ffffff;
+  --yoke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30' shape-rendering='crispEdges'%3E%3Cpath fill='%2316264a' d='M0 0h48v30H0z'/%3E%3Cpath fill='%23f3ebda' d='M0 6h6v6H0zM42 6h6v6h-6zM6 12h6v6H6zM36 12h6v6h-6zM12 18h6v6h-6zM30 18h6v6h-6zM18 12h12v6H18zM21 6h6v6h-6z'/%3E%3Cpath fill='%23b3213a' d='M0 18h6v6H0zM42 18h6v6h-6z'/%3E%3C/svg%3E");
+
+  & [data-abb~="page"] { /* the wool, up close */ background: var(--abb-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none' stroke='%2316264a' stroke-opacity='.07' stroke-width='1.500'%3E%3Cpath d='m0 0 6 6 6-6M0 10l6 6 6-6M0-10l6 6 6-6'/%3E%3C/svg%3E"); }
+  & [data-abb~="mast"] { padding-bottom: calc(1.1rem + 30px + 9px); background: linear-gradient(var(--abb-a2), var(--abb-a2)) 0 100% / 100% 4px no-repeat, var(--yoke) 50% calc(100% - 9px) / 48px 30px repeat-x, var(--abb-surface); }
+  & [data-abb~="headline"] { color: var(--abb-ink); }
+  & [data-abb~="heading"] { color: var(--abb-a2); }
+  & [data-abb~="hero"] [data-abb~="meta"] { color: var(--abb-a2); font-weight: 700; }
+  & [data-abb~="card"] { padding-top: calc(1.4rem + 30px); background: var(--yoke) 50% 0 / 48px 30px repeat-x, var(--abb-surface); }
+  & [data-abb~="button"] { border: 0; box-shadow: inset 0 0 0 3px var(--abb-primary), inset 0 0 0 5px var(--abb-on-primary); min-height: 3rem; padding-inline: 1.5em; font-weight: 700; &:hover { filter: none; background: var(--abb-secondary); box-shadow: inset 0 0 0 3px var(--abb-secondary), inset 0 0 0 5px var(--abb-on-secondary); } }
+  & [data-abb~="quiet"] { background: var(--abb-surface); box-shadow: inset 0 0 0 3px var(--abb-ink); &:hover { color: var(--abb-on-secondary); } }
+  & [data-abb~="quote"] { border-left: 12px solid; border-image: repeating-linear-gradient(var(--abb-a2) 0 6px, transparent 6px 12px) 12; }
+  & [data-abb~="foot"] { color: var(--abb-on-secondary); border: 0; padding-top: calc(30px + 2rem); background: var(--yoke) 50% 0 / 48px 30px repeat-x, var(--abb-secondary); }
+
+  & [data-abb~="art"] { background-image: url("art/crossbill.svg"); }
+}

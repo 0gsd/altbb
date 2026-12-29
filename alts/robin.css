@@ -1,0 +1,45 @@
+/* AltBB ALT
+   id: robin
+   name: Robin
+   by: CompelX
+   about: The morning edition. Newsprint, hairline rules, one spot of red.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html[data-alt="robin"] {
+  --abb-bg: #eee7d8; --abb-surface: transparent; --abb-ink: #17140f; --abb-muted: #5a5246; --abb-line: #17140f;
+  --abb-primary: #17140f; --abb-on-primary: #f8f3e8; --abb-secondary: #22324d; --abb-on-secondary: #f8f3e8;
+  --abb-a1: #c4983c; --abb-on-a1: #17140f; --abb-a2: #b0201a; --abb-on-a2: #ffffff; --abb-a3: transparent; --abb-on-a3: #a81d17;
+  --abb-link: #a81d17;
+  --abb-font-body: Newsreader, "Iowan Old Style", Palatino, Georgia, serif; --abb-font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --abb-weight-display: 700; --abb-tracking-display: -0.015em; --abb-leading-display: 1; --abb-case-label: uppercase; --abb-tracking-label: 0.09em; --abb-size-label: 0.875rem; --abb-size-body: 1.125rem; --abb-leading: 1.48; --abb-weight-label: 700;
+  --abb-size-headline: clamp(2.6rem, 6.4vw, 5.2rem); --abb-size-title: 1.65rem; --abb-border: 1px solid var(--abb-line); --abb-gap: 1.6rem 0; --abb-rhythm: clamp(2rem, 4vw, 3.2rem);
+  --abb-box-border: 1px solid #17140f; --abb-box-rule: 1px solid #17140f; --abb-box-bg: #f8f3e8; --abb-box-font: 700 15px/1 "Barlow Condensed", sans-serif; --abb-box-hot: #a81d17; --abb-box-on-hot: #ffffff;
+
+  & [data-abb~="page"] { background: repeating-linear-gradient(0deg, #17140f08 0 1px, transparent 1px 3px), var(--abb-bg); }
+  & [data-abb~="mast"] { /* the nameplate */
+    justify-content: center; text-align: center; padding-bottom: 0;
+    & [data-abb~="brand"] { flex: 1 0 100%; order: -1; margin: 0; padding: 0.12em 0 0.18em; font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 800; line-height: 1; border-top: 5px solid var(--abb-ink); box-shadow: 0 -8px 0 -7px var(--abb-ink); }
+    & [data-abb~="tagline"] { flex: 1 0 100%; font: italic 400 1.05rem/1.4 var(--abb-font-body); }
+    & [data-abb~="nav"] { flex: 1 1 auto; } & [data-abb~="nav"] ul { justify-content: center; gap: 0.2rem 0; } & [data-abb~="nav"] li + li { border-left: 1px solid; } & [data-abb~="nav"] a { display: block; padding: 0.2rem 1rem; }
+    &::after { content: ""; flex: 1 0 100%; order: 9; height: 6px; border-block: 1px solid; } &::before { content: none; } }
+  & [data-abb~="hero"] { &:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; & > [data-abb~="art"] { border-left: 1px solid; padding-left: 1rem; background-origin: content-box; background-position: right top; align-self: stretch; } } } }
+  & [data-abb~="lede"] { font-style: italic; }
+  & [data-abb~="heading"] { text-align: center; font-size: clamp(1.4rem, 2.6vw, 1.9rem); padding: 0.25em 0; border-top: 5px solid var(--abb-ink); border-bottom: 1px solid var(--abb-ink); }
+  & [data-abb~="list"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--abb-card-min)), 1fr)); }
+  & [data-abb~="card"] { padding: 0 1.3rem; border: 0; & { box-shadow: -1px 0 0 var(--abb-line); } &:first-child { box-shadow: none; } & [data-abb~="text"] { hyphens: auto; } @media (max-width: 40rem) { padding: 1.2rem 0 0; box-shadow: 0 -1px 0 var(--abb-line); } }
+  & [data-abb~="list"] { @media (min-width: 40rem) { margin-inline: -1.3rem; overflow: hidden; } }
+  & [data-abb~="tag"] { margin-bottom: 0.3em; padding: 0; font-size: 0.875rem; &::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.45em; background: var(--abb-a2); } }
+  & [data-abb~="button"] { font-size: 1.05rem; &:hover { filter: none; color: var(--abb-on-a2); background: var(--abb-a2); } }
+  & [data-abb~="prose"] { max-width: 62rem; @media (min-width: 60rem) { columns: 2; column-gap: 2.6rem; column-rule: 1px solid var(--abb-line); & > * { break-inside: avoid; } }
+    & > p:first-of-type:not([data-abb])::first-letter { float: left; font: 800 4.2em/0.72 var(--abb-font-body); color: var(--abb-a2); padding: 0.09em 0.08em 0 0; } }
+  & [data-abb~="field"] { background: #f8f3e8; }
+  & [data-abb~="quote"] { border: 0; border-block: 1px solid; padding: 0.7em 0; text-align: center; font-style: italic; font-size: 1.4em; line-height: 1.2; }
+  & [data-abb~="foot"] { border: 0; & > * { border-top: 1px solid; padding-top: 0.8rem; box-shadow: 0 -4px 0 -3px var(--abb-ink); } }
+
+  & [data-abb~="art"] { background-image: url("art/robin.svg"); }
+}

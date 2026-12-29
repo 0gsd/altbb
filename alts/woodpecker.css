@@ -1,0 +1,37 @@
+/* AltBB ALT
+   id: woodpecker
+   name: Woodpecker
+   by: CompelX
+   about: A railway timetable. Black, white, signal red, on time.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="woodpecker"] {
+  --abb-bg: #ffffff; --abb-surface: #f3f3f1; --abb-ink: #111214; --abb-muted: #5d5f63; --abb-line: #111214;
+  --abb-primary: #d9000d; --abb-on-primary: #ffffff; --abb-secondary: #14233c; --abb-on-secondary: #ffffff;
+  --abb-a1: #0b6fd0; --abb-on-a1: #ffffff; --abb-a2: #008437; --abb-on-a2: #ffffff; --abb-a3: #ffd100; --abb-on-a3: #111214;
+  --abb-link: #c2000b;
+  --abb-font-body: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+  --abb-weight-display: 700; --abb-weight-label: 700; --abb-tracking-display: -0.045em; --abb-leading-display: 0.92; --abb-size-headline: clamp(2.9rem, 8.6vw, 7.4rem); --abb-size-heading: clamp(2.2rem, 5.5vw, 4.2rem); --abb-size-title: 1.45rem; --abb-size-label: 0.8125rem; --abb-leading: 1.42;
+  --abb-width: 80rem; --abb-gap: 0; --abb-border: 1px solid var(--abb-line);
+  --abb-box-font: 700 13px/1 "Helvetica Neue", Helvetica, Inter, sans-serif; --abb-box-border: 1.5px solid #111214; --abb-box-hot: #d9000d; --abb-box-on-hot: #ffffff;
+
+  & [data-abb~="brand"] { font-size: 1.6rem; }
+  & [data-abb~="mast"]::after { /* the rule, with the train on it */ content: ""; order: 9; flex: 1 0 100%; height: 0.45rem; background: linear-gradient(90deg, var(--abb-primary) 7%, var(--abb-ink) 7%); }
+  & [data-abb~="heading"] { margin: 0; padding-bottom: 0.12em; border-bottom: 0.45rem solid var(--abb-ink); & + * { margin-top: 0; } & + [data-abb~="prose"] { margin-top: 1.5rem; } & + form { margin-top: 1.5rem; } }
+  & [data-abb~="list"] { grid-template-columns: minmax(0, 1fr); }
+  & [data-abb~="card"] { /* one departure */
+    --line: var(--abb-a1); padding: 0.9rem 0 1.1rem; background: none; border-width: 0 0 1px;
+    &:nth-child(4n + 2) { --line: var(--abb-primary); } &:nth-child(4n + 3) { --line: var(--abb-a2); } &:nth-child(4n) { --line: var(--abb-a3); }
+    @media (min-width: 52rem) { display: grid; grid-template-columns: 7rem minmax(0, 5fr) minmax(0, 6fr) 8.5rem; column-gap: 1.5rem; align-items: baseline;
+      & > :is([data-abb~="meta"], [data-abb~="title"], [data-abb~="text"], [data-abb~="tag"]) { grid-row: 1; margin: 0; } & > [data-abb~="meta"] { grid-column: 1; } & > [data-abb~="title"] { grid-column: 2; } & > [data-abb~="text"] { grid-column: 3; } & > [data-abb~="tag"] { grid-column: 4; } & > :not([data-abb]) { grid-column: 2 / -1; } } }
+  & [data-abb~="card"] [data-abb~="meta"] { color: var(--abb-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  & [data-abb~="tag"] { padding: 0; background: none; color: var(--abb-ink); &::before { /* the line bullet */ content: ""; display: inline-block; width: 0.95em; height: 0.95em; margin-right: 0.55em; vertical-align: -0.12em; border-radius: 50%; background: var(--line, var(--abb-primary)); } }
+  & [data-abb~="button"] { border: 0; padding-inline: 1.3em; } & [data-abb~="quiet"] { box-shadow: inset 0 0 0 2px var(--abb-ink); }
+  & [data-abb~="quote"] { border-left: 0.45rem solid var(--abb-primary); font-weight: 700; letter-spacing: -0.02em; }
+  & [data-abb~="table"] { & thead th { border-bottom: 0.25rem solid var(--abb-ink); } }
+  & [data-abb~="foot"] { border-top: 0.45rem solid var(--abb-ink); }
+
+  & [data-abb~="art"] { background-image: url("art/woodpecker.svg"); }
+}

@@ -1,0 +1,40 @@
+/* AltBB ALT
+   id: bowerbird
+   name: Bowerbird
+   by: CompelX
+   about: A set of drawings by a bird who collects blue things and builds.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="bowerbird"] {
+  --abb-bg: #edf1f5; --abb-surface: #fbfcfe; --abb-ink: #0f2a5c; --abb-muted: #465b84; --abb-line: #0f2a5c;
+  --abb-primary: #1549c9; --abb-on-primary: #ffffff; --abb-secondary: #0d3b70; --abb-on-secondary: #edf1f5;
+  --abb-a1: #c42323; --abb-on-a1: #ffffff; --abb-a2: #1549c9; --abb-on-a2: #ffffff; --abb-a3: #cfe6f7; --abb-on-a3: #0f2a5c;
+  --abb-link: #1549c9;
+  --abb-font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --abb-font-display: "Barlow Condensed", "DIN Alternate", Bahnschrift, sans-serif; --abb-font-label: "JetBrains Mono", ui-monospace, monospace; --abb-font-code: var(--abb-font-label);
+  --abb-weight-display: 500; --abb-weight-label: 500; --abb-tracking-display: 0.09em; --abb-case-display: uppercase; --abb-case-label: uppercase; --abb-tracking-label: 0.08em; --abb-size-label: 0.75rem; --abb-leading-display: 1.05; --abb-size-headline: clamp(2.3rem, 5.6vw, 4.6rem); --abb-size-title: 1.45rem; --abb-size-body: 1rem; --abb-leading: 1.6;
+  --abb-border: 1.5px solid var(--abb-line); --abb-gap: 2rem; --abb-card-min: 17rem;
+  --abb-box-border: 1.5px solid #0f2a5c; --abb-box-bg: #fbfcfe; --abb-box-font: 500 13px/1 "JetBrains Mono", monospace; --abb-box-hot: #1549c9; --abb-box-on-hot: #ffffff;
+
+  & [data-abb~="page"] { --f: #1549c914; --m: #1549c933; background: linear-gradient(var(--m) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(90deg, var(--m) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(var(--f) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--f) 1px, transparent 1px) 0 0 / 20px 20px, var(--abb-bg); }
+  & [data-abb~="mast"] { border-bottom: var(--abb-border); }
+  & [data-abb~="brand"] { padding: 0.45em 0.8em 0.4em; background: var(--abb-surface); border: var(--abb-border); outline: 1.5px solid var(--abb-line); outline-offset: 3px; }
+  & [data-abb~="hero"] [data-abb~="meta"] { padding-left: 1em; border-left: 3px solid var(--abb-a1); }
+  & [data-abb~="heading"] { display: flex; align-items: center; gap: 1.2rem; &::after { /* dimension line */ content: ""; flex: 1; min-width: 2rem; height: 11px;
+    background: linear-gradient(var(--abb-line), var(--abb-line)) 0 50% / 100% 1px no-repeat, conic-gradient(from 60deg at 0 50%, var(--abb-line) 60deg, transparent 0) 0 50% / 9px 9px no-repeat, conic-gradient(from 240deg at 100% 50%, var(--abb-line) 60deg, transparent 0) 100% 50% / 9px 9px no-repeat; } }
+  & [data-abb~="card"] { /* one sheet: double frame, title block along the bottom */
+    display: flex; flex-direction: column; padding: 1.6rem 1.5rem 3.6rem; border-width: 1.5px; box-shadow: inset 0 0 0 4px var(--abb-surface), inset 0 0 0 6px var(--abb-line);
+    &::after { content: "Sheet " counter(abb, decimal-leading-zero); position: absolute; right: 6px; bottom: 6px; padding: 0 0.9em; line-height: 2rem; border: solid var(--abb-line); border-width: 1.5px 0 0 1.5px; font: 500 0.6875rem/2rem var(--abb-font-label); letter-spacing: 0.08em; text-transform: uppercase; }
+    & [data-abb~="meta"] { position: absolute; left: 6px; right: 6px; bottom: 6px; margin: 0; padding: 0 8.5em 0 1.1em; border-top: 1.5px solid var(--abb-line); font-size: 0.6875rem; line-height: 2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  & [data-abb~="tag"] { border: 1px solid var(--abb-line); background: var(--abb-a3); font-size: 0.6875rem; }
+  & [data-abb~="button"] { font-size: 0.9rem; } & [data-abb~="quiet"] { background: var(--abb-surface); }
+  & [data-abb~="prose"] { max-width: 44rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--abb-surface); border: var(--abb-border); box-shadow: inset 0 0 0 4px var(--abb-surface), inset 0 0 0 6px var(--abb-line); }
+  & [data-abb~="quote"] { border-left: 3px solid var(--abb-a1); }
+  & [data-abb~="foot"] { background: var(--abb-surface); }
+
+  & [data-abb~="art"] { background-image: url("art/bowerbird.svg"); }
+}

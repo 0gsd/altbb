@@ -1,0 +1,42 @@
+/* AltBB ALT
+   id: magpie
+   name: Magpie
+   by: CompelX
+   about: A zine made of other paper. Taped, stamped, highlighted, slightly crooked.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Anton"; src: url("../fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("../fonts/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+html[data-alt="magpie"] {
+  --abb-bg: #d8d8d3; --abb-surface: #f6f6f1; --abb-ink: #0e0e0e; --abb-muted: #4c4c49; --abb-line: #0e0e0e;
+  --abb-primary: #0e0e0e; --abb-on-primary: #f6f6f1; --abb-secondary: #1f2452; --abb-on-secondary: #f6f6f1;
+  --abb-a1: #1d39c4; --abb-on-a1: #ffffff; --abb-a2: #ff2e88; --abb-on-a2: #0e0e0e; --abb-a3: #e6ff00; --abb-on-a3: #0e0e0e;
+  --abb-link: #1d39c4;
+  --abb-font-body: "Special Elite", "American Typewriter", "Courier New", monospace; --abb-font-display: Anton, Impact, "Arial Narrow", sans-serif;
+  --abb-weight-display: 400; --abb-weight-label: 400; --abb-tracking-display: 0; --abb-leading-display: 1.12; --abb-size-headline: clamp(2.7rem, 8vw, 6.2rem); --abb-size-heading: clamp(1.8rem, 4vw, 2.8rem); --abb-size-title: 1.7rem; --abb-leading: 1.5;
+  --abb-border: 2px solid var(--abb-line); --abb-gap: 2.6rem 2rem;
+  --abb-box-bg: #0e0e0e; --abb-box-ink: #f6f6f1; --abb-box-border: 0; --abb-box-rule: 2px dashed #f6f6f1; --abb-box-font: 400 15px/1 "Special Elite", monospace; --abb-box-hot: #e6ff00; --abb-box-on-hot: #0e0e0e;
+  --tape: linear-gradient(#0e0e0e26, #0e0e0e26);
+
+  & [data-abb~="page"] { background: radial-gradient(circle at 20% 30%, #0e0e0e40 0 0.6px, transparent 1px) 0 0 / 7px 9px, radial-gradient(circle at 70% 70%, #0e0e0e26 0 0.8px, transparent 1.2px) 0 0 / 23px 19px, var(--abb-bg); }
+  & :is([data-abb~="brand"], [data-abb~="headline"]) { text-transform: uppercase; text-shadow: -0.035em 0.01em 0 #4f8dff, 0.03em 0.05em 0 #0e0e0e3d; }
+  & [data-abb~="mast"] { &::after { content: ""; flex: 1 0 100%; order: 9; height: 7px; border-top: 4px solid; border-bottom: 1px solid; } }
+  & [data-abb~="lede"] { width: fit-content; margin-top: 1.5em; padding: 0.7em 1.3em 0.5em; background: var(--tape) 0 50% / 1.6rem 1.5rem no-repeat, var(--abb-surface); box-shadow: 2px 3px 0 #0e0e0e3d; rotate: -1deg; font-size: 1.1rem; }
+  & [data-abb~="heading"] { /* a rubber stamp */ width: fit-content; padding: 0.22em 0.5em 0.24em; color: var(--abb-a1); text-transform: uppercase; border: 4px solid; outline: 2px solid; outline-offset: 3px; border-radius: 4px; rotate: -2.5deg; margin: 0.4rem 0 2.4rem 0.4rem; }
+  & [data-abb~="card"] { border: 0; padding: 2rem 1.5rem 1.5rem; rotate: -1.1deg; box-shadow: 3px 4px 0 #0e0e0e3d, 0 0 0 1px #0e0e0e30; transition: rotate 0.2s;
+    &::before { /* tape */ content: ""; position: absolute; top: -0.7rem; left: 50%; width: 5.5rem; height: 1.4rem; background: var(--tape); rotate: 2deg; translate: -50% 0; }
+    &:nth-child(even) { rotate: 0.9deg; &::before { left: 20%; rotate: -5deg; } } &:hover { rotate: 0deg; } }
+  & [data-abb~="card"] [data-abb~="text"] { & { display: inline; background: linear-gradient(transparent 12%, var(--abb-a3) 12% 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.15em; } }
+  & [data-abb~="card"]:nth-child(even) [data-abb~="text"] { background: linear-gradient(transparent 12%, #ff9cc6 12% 88%, transparent 88%); }
+  & [data-abb~="card"] [data-abb~="title"] { margin-bottom: 0.4em; }
+  & [data-abb~="tag"] { color: var(--abb-on-primary); background: var(--abb-primary); padding: 0.5em 0.7em 0.3em; rotate: -2deg; }
+  & [data-abb~="button"] { padding-top: 0.75em; font-size: 1.05rem; border-style: dashed; border-color: var(--abb-bg); outline: 2px solid var(--abb-ink); &:hover { filter: none; color: var(--abb-on-a3); background: var(--abb-a3); } }
+  & [data-abb~="quiet"] { background: var(--abb-surface); border-color: var(--abb-ink); outline: 0; }
+  & [data-abb~="prose"], & form { padding: clamp(1.4rem, 4vw, 2.6rem); background: var(--abb-surface); box-shadow: 3px 4px 0 #0e0e0e3d, 0 0 0 1px #0e0e0e30; }
+  & [data-abb~="field"] { background: #fff; padding-top: 0.75em; }
+  & [data-abb~="quote"] { border: 0; padding: 0.8em 1em 0.6em; background: var(--abb-a2); color: var(--abb-on-a2); rotate: -0.8deg; }
+  & [data-abb~="foot"] { border-top: 2px dashed; }
+
+  & [data-abb~="art"] { background-image: url("art/magpie.svg"); }
+}

@@ -1,0 +1,34 @@
+/* AltBB ALT
+   id: zebra-finch
+   name: Zebra Finch
+   by: CompelX
+   about: Quiet. One orange dot does the talking.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="zebra-finch"] {
+  --abb-bg: #e3e2de; --abb-surface: #f3f2ef; --abb-ink: #262625; --abb-muted: #565552; --abb-line: #c2c0ba;
+  --abb-primary: #262625; --abb-on-primary: #f3f2ef; --abb-secondary: #f3f2ef; --abb-on-secondary: #262625;
+  --abb-a1: #565552; --abb-on-a1: #ffffff; --abb-a2: #f04e12; --abb-on-a2: #1c0a02; --abb-a3: #e3e2de; --abb-on-a3: #262625;
+  --abb-link: #262625;
+  --abb-font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --abb-weight-display: 500; --abb-weight-label: 500; --abb-tracking-display: -0.018em; --abb-leading-display: 1.12; --abb-size-body: 1rem; --abb-leading: 1.6;
+  --abb-size-headline: clamp(1.9rem, 3.6vw, 2.9rem); --abb-size-heading: 1.25rem; --abb-size-title: 1.0625rem; --abb-width: 66rem; --abb-measure: 31rem;
+  --abb-radius: 6px; --abb-rhythm: clamp(3.5rem, 9vw, 7.5rem); --abb-gap: 1px;
+  --abb-box-border: 1px solid #c2c0ba; --abb-box-rule: 1px solid #c2c0ba; --abb-box-radius: 6px; --abb-box-font: 500 13px/1 "Hanken Grotesk", sans-serif; --abb-box-hot: #262625; --abb-box-on-hot: #f3f2ef;
+
+  & [data-abb~="brand"] { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; &::before { /* the dot */ content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.6em; border-radius: 50%; background: var(--abb-a2); } }
+  & [data-abb~="nav"] a { &:hover, &[aria-current] { text-decoration-color: var(--abb-a2); } }
+  & [data-abb~="lede"] { font-size: 1.0625rem; line-height: 1.6; color: var(--abb-muted); }
+  & [data-abb~="section"] { @media (min-width: 60rem) { &:has(> [data-abb~="heading"] + *) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 3rem; & > * { grid-column: 2; } & > [data-abb~="heading"] { grid-column: 1; } } } }
+  & [data-abb~="list"] { border-radius: var(--abb-radius); overflow: hidden; background: var(--abb-line); border: 1px solid var(--abb-line); }
+  & [data-abb~="card"] { border: 0; border-radius: 0; padding: 1.7rem 1.6rem 1.8rem; display: flex; flex-direction: column; & [data-abb~="meta"] { margin-top: auto; padding-top: 1.4em; } }
+  & [data-abb~="tag"] { padding: 0; background: none; color: var(--abb-muted); font-weight: 400; font-size: var(--abb-size-label); }
+  & [data-abb~="text"] { color: var(--abb-muted); }
+  & [data-abb~="button"] { font-size: 0.95rem; }
+  & [data-abb~="quiet"] { border-color: transparent; padding-inline: 0; border-radius: 0; box-shadow: inset 0 -2px 0 var(--abb-a2); }
+  & [data-abb~="quote"] { border: 0; padding: 0; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; }
+
+  & [data-abb~="art"] { background-image: url("art/zebra-finch.svg"); }
+}

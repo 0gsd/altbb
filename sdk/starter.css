@@ -1,0 +1,46 @@
+/* AltBB ALT
+   id: starter
+   name: Starter
+   by: Your Name
+   about: One sentence about what it's like.
+   license: MIT
+*/
+
+html[data-alt="starter"] {
+  /* color. Text needs a contrast of 4.5 to 1 or better: "on" colors go on top of their partners. */
+  --abb-bg: #f4f1ea;         /* the page */
+  --abb-surface: #ffffff;    /* cards and fields */
+  --abb-ink: #1d2226;        /* text */
+  --abb-muted: #5b6268;      /* quiet text */
+  --abb-line: #1d2226;       /* borders */
+  --abb-link: #0b5c70;
+  --abb-primary: #0b5c70;    --abb-on-primary: #ffffff;    /* buttons */
+  --abb-secondary: #1d2226;  --abb-on-secondary: #ffffff;  /* notes and code */
+  --abb-a1: #0b5c70;         --abb-on-a1: #ffffff;         /* accents */
+  --abb-a2: #b8451f;         --abb-on-a2: #ffffff;
+  --abb-a3: #f0c84b;         --abb-on-a3: #1d2226;         /* tags */
+
+  /* type */
+  --abb-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --abb-font-display: Georgia, "Times New Roman", serif;
+  --abb-font-label: var(--abb-font-body);
+  --abb-weight-display: 700;
+  --abb-tracking-display: -0.01em;
+  --abb-leading-display: 1.05;
+  --abb-case-display: none;  /* or uppercase, or lowercase */
+  --abb-weight-label: 600;
+  --abb-tracking-label: 0;
+  --abb-case-label: none;
+  --abb-size-body: 1.0625rem;
+  --abb-leading: 1.55;
+
+  /* shape and space */
+  --abb-border: 1px solid var(--abb-line);
+  --abb-radius: 6px;
+  --abb-shadow: none;
+  --abb-gap: 1.5rem;
+  --abb-rhythm: clamp(2.5rem, 6vw, 5rem);
+
+  /* anything else, hook by hook */
+  & [data-abb~="card"] { border-top: 6px solid var(--abb-a1); }
+}

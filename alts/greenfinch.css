@@ -1,0 +1,45 @@
+/* AltBB ALT
+   id: greenfinch
+   name: Greenfinch
+   by: CompelX
+   about: A terminal session on green-bar paper. One typeface, one size, no hurry.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+html[data-alt="greenfinch"] {
+  --abb-bg: #f3f1e5; --abb-surface: transparent; --abb-ink: #1c1b17; --abb-muted: #5b584f; --abb-line: #1c1b17;
+  --abb-primary: #1c1b17; --abb-on-primary: #f3f1e5; --abb-secondary: #2b3a30; --abb-on-secondary: #f3f1e5;
+  --abb-a1: #a6d8b1; --abb-on-a1: #1c1b17; --abb-a2: #b3261c; --abb-on-a2: #fffaf3; --abb-a3: #efd066; --abb-on-a3: #1c1b17;
+  --abb-link: #a32118;
+  --abb-font-body: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; --abb-font-code: var(--abb-font-body);
+  --abb-weight-display: 600; --abb-weight-label: 400; --abb-tracking-display: 0; --abb-leading-display: 1.65; --abb-size-body: 1rem; --abb-leading: 1.65; --abb-size-label: 1rem; --abb-size-headline: 1rem; --abb-size-heading: 1rem; --abb-size-title: 1rem;
+  --abb-border: 1px dashed var(--abb-line); --abb-width: 60rem; --abb-measure: 44rem; --abb-rhythm: 3.3rem; --abb-gap: 1.65rem;
+  --abb-box-font: 400 14px/1 "IBM Plex Mono", monospace; --abb-box-border: 1px solid #1c1b17; --abb-box-rule: 1px solid #1c1b17; --abb-box-bg: #f3f1e5; --abb-box-hot: #1c1b17; --abb-box-on-hot: #f3f1e5;
+
+  & [data-abb~="page"] { /* three rows of green, three of cream, holes down both edges */
+    background: radial-gradient(circle at 50% 50%, #cfccbc 0 4px, transparent 4.5px) 4px 0 / 14px 1.65rem repeat-y, radial-gradient(circle at 50% 50%, #cfccbc 0 4px, transparent 4.5px) calc(100% - 4px) 0 / 14px 1.65rem repeat-y,
+      repeating-linear-gradient(transparent 0 4.950rem, #dfeadb 4.950rem 9.900rem), var(--abb-bg); }
+  & :is([data-abb~="hero"], [data-abb~="section"], [data-abb~="mast"], [data-abb~="foot"]) { padding-inline: max(2rem, (100% - var(--abb-width)) / 2); }
+  & [data-abb~="brand"] { font-size: 1rem; padding: 0 0.5ch; margin-right: 0; color: var(--abb-on-primary); background: var(--abb-ink); }
+  & [data-abb~="mast"] { &:not(:has(> [data-abb~="nav"])) [data-abb~="brand"] { margin-right: auto; } & [data-abb~="nav"] { margin-right: auto; } }
+  & [data-abb~="nav"] a { text-decoration: underline; &::before { content: "--"; } &:hover, &[aria-current] { color: var(--abb-on-primary); background: var(--abb-ink); text-decoration: none; } }
+  & [data-abb~="hero"] { &:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } } }
+  & [data-abb~="headline"] { &::before { content: "$ cat README\A"; white-space: pre; font-weight: 400; color: var(--abb-muted); } }
+  & [data-abb~="lede"] { margin-top: 0; font-size: 1rem; line-height: 1.65; }
+  & [data-abb~="heading"] { display: flex; gap: 1ch; margin-bottom: 1.65rem; line-height: 1.65; &::before { content: "#"; font-weight: 400; margin-right: 0; } &::after { content: ""; flex: 1; border-bottom: 1px dashed; translate: 0 -0.75em; } }
+  & [data-abb~="list"] { grid-template-columns: minmax(0, 1fr); }
+  & [data-abb~="card"] { padding: 0 0 0 2.4ch; border: 0; border-left: 1px solid; margin-left: 0.6ch; &::before { content: ""; position: absolute; left: 0; top: 0.82rem; width: 1.6ch; border-top: 1px solid; } }
+  & [data-abb~="title"] { line-height: 1.65; & a { text-decoration: underline; &::after { content: " ->"; color: var(--abb-link); font-weight: 400; display: inline-block; white-space: pre; } &:hover { color: var(--abb-on-primary); background: var(--abb-ink); } } }
+  & [data-abb~="text"], & [data-abb~="meta"] { margin-top: 0; line-height: 1.65; }
+  & [data-abb~="tag"] { float: right; margin: 0 0 0 2ch; padding: 0 0.5ch; line-height: 1.65; font-size: 1rem; &::before { content: "["; } &::after { content: "]"; } }
+  & [data-abb~="card"]:nth-child(even) [data-abb~="tag"] { color: var(--abb-on-a2); background: var(--abb-a2); }
+  & [data-abb~="button"] { min-height: 0; padding: 0.2rem 1ch; line-height: 1.65; border-style: solid; &::before { content: "["; } &::after { content: "]"; } &:hover { filter: none; color: var(--abb-on-a2); background: var(--abb-a2); } }
+  & [data-abb~="quiet"]:hover { color: var(--abb-on-primary); background: var(--abb-ink); }
+  & [data-abb~="quote"] { border: 0; padding-left: 2ch; font-size: 1em; line-height: 1.65; position: relative; &::before { content: ">"; position: absolute; left: 0; color: var(--abb-link); } }
+  & [data-abb~="prose"] :is(h2, h3, h4) { font-size: 1rem; &::before { content: "## "; font-weight: 400; } }
+  & [data-abb~="field"] { background: #fbfaf2; border-style: solid; }
+
+  & [data-abb~="art"] { background-image: url("art/greenfinch.svg"); }
+}

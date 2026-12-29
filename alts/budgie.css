@@ -1,0 +1,40 @@
+/* AltBB ALT
+   id: budgie
+   name: Budgie
+   by: CompelX
+   about: Loud, tilted and stacked too high. It will probably be fine.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Syne"; src: url("../fonts/syne.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../fonts/poppins-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../fonts/poppins-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html[data-alt="budgie"] {
+  --abb-bg: #8fe3c8; --abb-surface: #ffffff; --abb-ink: #141414; --abb-muted: #3d3d3d; --abb-line: #141414;
+  --abb-primary: #141414; --abb-on-primary: #ffe14d; --abb-secondary: #6a3fd2; --abb-on-secondary: #ffffff;
+  --abb-a1: #6a3fd2; --abb-on-a1: #ffffff; --abb-a2: #ff8fc2; --abb-on-a2: #141414; --abb-a3: #ffe14d; --abb-on-a3: #141414;
+  --abb-link: #4d25b0;
+  --abb-font-body: Poppins, "Trebuchet MS", sans-serif; --abb-font-display: Syne, "Arial Black", sans-serif;
+  --abb-weight-display: 800; --abb-weight-label: 700; --abb-tracking-display: -0.03em; --abb-leading-display: 1.08; --abb-size-body: 1rem; --abb-size-title: 1.4rem;
+  --abb-size-headline: clamp(2.1rem, 5.4vw, 4.4rem); --abb-border: 4px solid var(--abb-line); --abb-shadow: 8px 8px 0 var(--abb-line); --abb-gap: 2.25rem;
+  --abb-box-bg: #ffe14d; --abb-box-border: 3px solid #141414; --abb-box-shadow: 4px 4px 0 #141414; --abb-box-font: 700 14px/1 Poppins, sans-serif; --abb-box-hot: #ff8fc2; --abb-box-on-hot: #141414;
+
+  & [data-abb~="page"] { background: var(--abb-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 30 9 9 9-9 9 9M96 16l3 12 12 3 3 12M70 92l9-9 9 9 9-9M20 118l12-3 3-12 12-3M120 112l9 9 9-9'/%3E%3C/svg%3E"); }
+  & [data-abb~="mast"] { background: var(--abb-a2); border-bottom: var(--abb-border); }
+  & [data-abb~="headline"] { /* every line gets its own sticker */
+    display: inline; padding: 0.02em 0.22em 0.1em; background: var(--abb-a3); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.32; box-shadow: 6px 6px 0 var(--abb-line); outline: 0; }
+  & [data-abb~="hero"] > * { rotate: -1.4deg; } & [data-abb~="hero"] > [data-abb~="art"] { rotate: none; }
+  & [data-abb~="lede"] { width: fit-content; margin-top: 1.4em; padding: 0.6em 0.9em; background: var(--abb-surface); border: var(--abb-border); rotate: 1.2deg; font-size: 1.1rem; }
+  & [data-abb~="hero"] [data-abb~="meta"] { font-weight: 700; color: var(--abb-ink); }
+  & [data-abb~="heading"] { width: fit-content; padding: 0.15em 0.45em 0.25em; color: var(--abb-on-a1); background: var(--abb-a1); border: var(--abb-border); box-shadow: 5px 5px 0 var(--abb-line); rotate: -1.5deg; }
+  & [data-abb~="card"] { rotate: -0.8deg; transition: rotate 0.2s, translate 0.2s; &:nth-child(even) { rotate: 0.9deg; background: var(--abb-a3); } &:nth-child(3n) { background: var(--abb-a2); } &:hover { rotate: 0deg; translate: -3px -3px; } }
+  & [data-abb~="tag"] { background: var(--abb-a1); color: var(--abb-on-a1); rotate: -2deg; padding: 0.4em 0.8em; }
+  & [data-abb~="button"] { box-shadow: 5px 5px 0 var(--abb-a1); &:hover { filter: none; translate: 2px 2px; box-shadow: 3px 3px 0 var(--abb-a1); } }
+  & [data-abb~="quiet"] { background: var(--abb-surface); box-shadow: 5px 5px 0 var(--abb-line); &:hover { box-shadow: 3px 3px 0 var(--abb-line); } }
+  & [data-abb~="prose"] { max-width: 44rem; padding: clamp(1.2rem, 4vw, 2.2rem); background: var(--abb-surface); border: var(--abb-border); box-shadow: var(--abb-shadow); }
+  & form { padding: 1.4rem; background: var(--abb-surface); border: var(--abb-border); box-shadow: var(--abb-shadow); }
+  & [data-abb~="quote"] { border-left: 0; padding: 0.7em 0.9em; background: var(--abb-a3); border: var(--abb-border); font-weight: 700; }
+  & [data-abb~="foot"] { color: var(--abb-on-primary); background: repeating-conic-gradient(#fff 0 25%, var(--abb-line) 0 50%) 0 0 / 28px 28px repeat-x, var(--abb-line); padding-top: calc(28px + 1.8rem); border: 0; }
+
+  & [data-abb~="art"] { background-image: url("art/budgie.svg"); }
+}

@@ -1,0 +1,37 @@
+/* AltBB ALT
+   id: cockatoo
+   name: Cockatoo
+   by: CompelX
+   about: A flyer from the office copier, run off when nobody was looking.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Anton"; src: url("../fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("../fonts/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url("../fonts/permanent-marker.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+html[data-alt="cockatoo"] {
+  --abb-bg: #d9f21b; --abb-surface: #ffffff; --abb-ink: #0b0b0b; --abb-muted: #33360f; --abb-line: #0b0b0b;
+  --abb-primary: #0b0b0b; --abb-on-primary: #d9f21b; --abb-secondary: #0b0b0b; --abb-on-secondary: #ffffff;
+  --abb-a1: #0b0b0b; --abb-on-a1: #ffffff; --abb-a2: #0b0b0b; --abb-on-a2: #d9f21b; --abb-a3: #0b0b0b; --abb-on-a3: #ffffff;
+  --abb-link: #0b0b0b;
+  --abb-font-body: "Special Elite", "American Typewriter", "Courier New", monospace; --abb-font-display: Anton, Impact, "Arial Narrow", sans-serif; --abb-font-label: var(--abb-font-body);
+  --abb-weight-display: 400; --abb-weight-label: 400; --abb-tracking-display: 0; --abb-leading-display: 1.04; --abb-case-display: uppercase; --abb-leading: 1.4;
+  --abb-size-headline: clamp(2.8rem, 9vw, 7rem); --abb-size-heading: clamp(2rem, 5vw, 3.4rem); --abb-size-title: 1.75rem; --abb-border: 3px solid var(--abb-line); --abb-gap: 2rem;
+  --abb-box-bg: #0b0b0b; --abb-box-ink: #ffffff; --abb-box-line: #ffffff; --abb-box-border: 0; --abb-box-font: 400 15px/1 "Special Elite", monospace; --abb-box-hot: #d9f21b; --abb-box-on-hot: #0b0b0b;
+  --torn: polygon(0 5%, 4% 0, 9% 4%, 15% 1%, 22% 5%, 30% 0, 37% 3%, 45% 1%, 52% 5%, 60% 0, 68% 4%, 75% 1%, 83% 4%, 90% 0, 96% 3%, 100% 1%, 99% 30%, 100% 62%, 99% 97%, 94% 100%, 87% 96%, 80% 99%, 72% 96%, 64% 100%, 56% 97%, 47% 100%, 39% 96%, 31% 99%, 23% 96%, 15% 100%, 8% 97%, 2% 100%, 0 70%, 1% 38%);
+
+  & [data-abb~="page"] { background: radial-gradient(circle at 12% 30%, var(--abb-ink) 0 1px, transparent 1.5px) 0 0 / 97px 83px, radial-gradient(circle at 70% 60%, var(--abb-ink) 0 1.5px, transparent 2px) 0 0 / 171px 139px, var(--abb-bg); }
+  & [data-abb~="headline"] { rotate: -2.5deg; & { width: fit-content; padding: 0.14em 0.22em 0.18em; color: var(--abb-on-secondary); background: var(--abb-secondary); clip-path: var(--torn); } }
+  & [data-abb~="lede"] { margin-top: 1.3em; }
+  & [data-abb~="heading"] { width: fit-content; rotate: 1deg; border-bottom: 8px solid var(--abb-ink); }
+  & [data-abb~="card"] { padding: 2rem 1.6rem 2.1rem; border: 0; clip-path: var(--torn); rotate: -1deg; &:nth-child(even) { rotate: 1.2deg; color: var(--abb-on-secondary); background: var(--abb-secondary); & [data-abb~="meta"] { color: inherit; } & [data-abb~="tag"] { background: var(--abb-bg); color: var(--abb-ink); } } }
+  & [data-abb~="meta"] { font-family: "Permanent Marker", "Marker Felt", cursive; font-size: 1.05rem; }
+  & [data-abb~="tag"] { rotate: -3deg; font-size: 0.9rem; padding: 0.45em 0.7em 0.3em; }
+  & [data-abb~="button"] { font: 400 1.25rem/1 var(--abb-font-display); letter-spacing: 0.02em; text-transform: uppercase; rotate: -1.5deg; &:hover { filter: none; rotate: 1deg; } }
+  & [data-abb~="quiet"] { background: var(--abb-surface); }
+  & [data-abb~="prose"] { max-width: 42rem; padding: 2.4rem clamp(1.3rem, 4vw, 2.4rem); background: var(--abb-surface); clip-path: polygon(0 0.5%, 12% 0, 30% 0.6%, 55% 0, 78% 0.5%, 100% 0, 99.5% 40%, 100% 99.6%, 80% 100%, 52% 99.4%, 25% 100%, 0 99.5%, 0.5% 55%); }
+  & [data-abb~="quote"] { border: 0; padding: 0; font: 400 1.6rem/1.25 "Permanent Marker", "Marker Felt", cursive; }
+  & [data-abb~="foot"] { color: var(--abb-on-secondary); background: var(--abb-secondary); border: 0; }
+
+  & [data-abb~="art"] { background-image: url("art/cockatoo.svg"); }
+}

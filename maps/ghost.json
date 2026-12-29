@@ -1,0 +1,19 @@
+{
+  "page": "body",
+  "mast": ".gh-navigation",
+  "brand": ".gh-navigation-logo",
+  "nav": ".gh-navigation-menu",
+  "main": ".gh-main",
+  "hero": ".gh-header-inner",
+  "headline": ".gh-header-title, .gh-article-title",
+  "lede": ".gh-article-excerpt",
+  "heading": ".gh-container-title",
+  "list": ".gh-feed",
+  "title": ".gh-card-title",
+  "text": ".gh-card-excerpt",
+  "meta": ".gh-card-meta, .gh-article-meta",
+  "button": ".gh-button",
+  "field": ".gh-form-input",
+  "prose": ".gh-content",
+  "foot": ".gh-footer"
+}

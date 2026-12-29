@@ -1,0 +1,39 @@
+/* AltBB ALT
+   id: coot
+   name: Coot
+   by: CompelX
+   about: A web page with nothing to hide and nothing to wear.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/courier-prime.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/courier-prime-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html[data-alt="coot"] {
+  --abb-bg: #ffffff; --abb-surface: #ffffff; --abb-ink: #000000; --abb-muted: #444444; --abb-line: #000000;
+  --abb-primary: #d4d4d4; --abb-on-primary: #000000; --abb-secondary: #d4d4d4; --abb-on-secondary: #000000;
+  --abb-a1: #0000ee; --abb-on-a1: #ffffff; --abb-a2: #e60000; --abb-on-a2: #ffffff; --abb-a3: #ffffff; --abb-on-a3: #000000;
+  --abb-link: #0000ee;
+  --abb-font-body: "Courier Prime", "Courier New", monospace; --abb-font-display: Archivo, Arial, sans-serif; --abb-font-label: Archivo, Arial, sans-serif; --abb-font-code: var(--abb-font-body);
+  --abb-weight-display: 650; --abb-weight-label: 500; --abb-tracking-display: -0.045em; --abb-leading-display: 0.92; --abb-size-headline: clamp(3rem, 11vw, 9.5rem); --abb-size-heading: clamp(2rem, 5vw, 3.6rem); --abb-size-title: 2rem; --abb-leading: 1.35;
+  --abb-width: 100rem; --abb-gutter: clamp(0.6rem, 1.4vw, 1.2rem); --abb-gap: 0; --abb-rhythm: 2.5rem; --abb-card-min: 18rem;
+  --abb-box-border: 1px solid #000; --abb-box-rule: 1px solid #000; --abb-box-font: 500 14px/1 Archivo, Arial, sans-serif; --abb-box-bg: #ffffff; --abb-box-hot: #0000ee; --abb-box-on-hot: #ffffff;
+
+  & [data-abb~="mast"] { border-bottom: 1px solid; padding-block: 0.6rem; }
+  & [data-abb~="nav"] a { color: var(--abb-link); text-decoration: underline; font-size: 1rem; &:hover { background: var(--abb-a1); color: var(--abb-on-a1); } &[aria-current] { color: #551a8b; } }
+  & [data-abb~="hero"] { border-bottom: 1px solid; padding-block: 1.2rem 1.6rem; &:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } } }
+  & [data-abb~="section"] + [data-abb~="section"] { border-top: 1px solid; }
+  & [data-abb~="list"] { border: 1px solid; border-width: 1px 0 0 1px; }
+  & [data-abb~="card"] { border-width: 0 1px 1px 0; padding: 0.8rem; }
+  & [data-abb~="title"] { font-weight: 500; & a { color: var(--abb-link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.1em; &:hover { color: var(--abb-a2); } } }
+  & [data-abb~="tag"] { padding: 0; margin: 0 0 2.2rem; font: 400 0.9375rem/1.3 var(--abb-font-body); &::after { content: "."; } }
+  & [data-abb~="button"] { min-height: 2.5rem; border: 2px outset #f0f0f0; font-size: 0.95rem; &:hover { filter: none; background: #c4c4c4; } &:active { border-style: inset; } }
+  & [data-abb~="quiet"] { background: none; border: 0; padding-inline: 0; color: var(--abb-link); text-decoration: underline; &:hover { background: none; color: var(--abb-a2); } }
+  & [data-abb~="field"] { border: 2px inset #d4d4d4; }
+  & [data-abb~="note"] { border: 2px outset #f0f0f0; padding-top: 2.7em; position: relative; &::before { content: "Note"; position: absolute; inset: 3px 3px auto; padding: 0.35em 0.6em; font: 600 0.875rem/1.1 var(--abb-font-label); color: var(--abb-on-a1); background: var(--abb-a1); } }
+  & [data-abb~="quote"] { border: 0; padding: 0 0 0 2.5rem; font-size: 1em; }
+  & [data-abb~="table"] { border: 1px solid; & th, & td { border: 1px solid; padding: 0.4em 0.6em; } }
+  & [data-abb~="foot"] { border-top: 1px solid; & a { color: var(--abb-link); } }
+
+  & [data-abb~="art"] { background-image: url("art/coot.svg"); }
+}

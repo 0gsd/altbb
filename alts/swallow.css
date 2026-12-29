@@ -1,0 +1,39 @@
+/* AltBB ALT
+   id: swallow
+   name: Swallow
+   by: CompelX
+   about: The glossy, optimistic internet of 2005. The sky is included.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+html[data-alt="swallow"] {
+  --abb-bg: #bfeaf9; --abb-surface: #fbfeff; --abb-ink: #07213a; --abb-muted: #38536a; --abb-line: #ffffff;
+  --abb-primary: #0052cc; --abb-on-primary: #ffffff; --abb-secondary: #0a4a5c; --abb-on-secondary: #eafcff;
+  --abb-a1: #8edb2c; --abb-on-a1: #07213a; --abb-a2: #ff8b1f; --abb-on-a2: #07213a; --abb-a3: #ffd52e; --abb-on-a3: #07213a;
+  --abb-link: #004bbb;
+  --abb-font-body: Figtree, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --abb-weight-display: 700; --abb-weight-label: 600; --abb-tracking-display: -0.025em; --abb-leading-display: 1.04; --abb-size-body: 1.0625rem;
+  --abb-border: 1px solid #ffffffd9; --abb-radius: 24px; --abb-shadow: 0 14px 34px #0a4a5c33, inset 0 1px 0 #fff; --abb-gap: 1.4rem;
+  --abb-box-border: 1px solid #fff; --abb-box-rule: 1px solid #07213a2b; --abb-box-radius: 17px; --abb-box-shadow: 0 4px 12px #0a4a5c33; --abb-box-font: 600 14px/1 Figtree, sans-serif; --abb-box-hot: #0052cc; --abb-box-on-hot: #ffffff;
+  --glass: #fbfeffd1; --gel: linear-gradient(180deg, #ffffff80 0, #ffffff26 46%, #ffffff00 50%, #ffffff2e 100%);
+
+  & [data-abb~="page"] { background: radial-gradient(34rem 26rem at 88% 12%, #fff4c4cc, transparent 70%), radial-gradient(40rem 30rem at 4% 88%, #c9f59acc, transparent 70%), radial-gradient(60rem 30rem at 30% 0, #79c4f7, transparent 75%), linear-gradient(#a5dcf8, #d9f5f7 60rem, #cdf0f3), var(--abb-bg); }
+  & [data-abb~="mast"] { width: min(100% - 1.5rem, var(--abb-width) + 3rem); margin: 0.9rem auto 0; padding: 0.8rem 1.4rem; background: linear-gradient(#ffffffb3, #ffffff33 50%, #ffffff00 50%), var(--glass); border: var(--abb-border); border-radius: 26px; box-shadow: var(--abb-shadow); }
+  & [data-abb~="brand"], & [data-abb~="headline"] { color: transparent; background: linear-gradient(180deg, #0a6be0, #003f9e 48%, #00296b 50%, #0058d8); -webkit-background-clip: text; background-clip: text; padding-bottom: 0.08em; }
+  & [data-abb~="brand"] { font-weight: 800; }
+  & [data-abb~="card"], & [data-abb~="prose"], & form { background: linear-gradient(#ffffff99, #ffffff00 7rem), var(--glass); border: var(--abb-border); border-radius: var(--abb-radius); box-shadow: var(--abb-shadow); }
+  & [data-abb~="prose"], & form { padding: clamp(1.4rem, 4vw, 2.2rem); }
+  & [data-abb~="card"] { transition: translate 0.2s; &:hover { translate: 0 -4px; } }
+  & [data-abb~="tag"] { padding: 0.4em 0.95em; border-radius: 999px; background: var(--gel), var(--abb-a3); box-shadow: inset 0 1px 0 #ffffffa8, 0 1px 3px #0a4a5c40; }
+  & [data-abb~="card"]:nth-child(3n + 2) [data-abb~="tag"] { background: var(--gel), var(--abb-a1); } & [data-abb~="card"]:nth-child(3n) [data-abb~="tag"] { background: var(--gel), var(--abb-a2); }
+  & [data-abb~="button"] { padding-inline: 1.6em; border: 0; border-radius: 999px; background: linear-gradient(180deg, #ffffff66 0, #ffffff1f 48%, #ffffff00 50%), var(--abb-primary); box-shadow: inset 0 1px 0 #ffffff8c, 0 6px 16px #0052cc59; text-shadow: 0 1px 1px #00296b99; }
+  & [data-abb~="quiet"] { background: var(--gel), #ffffffcc; box-shadow: inset 0 1px 0 #fff, 0 4px 12px #0a4a5c33; text-shadow: none; }
+  & [data-abb~="field"] { background: #fff; border: 1px solid #5d86a3; box-shadow: inset 0 2px 5px #0a4a5c2e; }
+  & [data-abb~="quote"] { border-left: 5px solid var(--abb-a1); border-radius: 3px; }
+  & [data-abb~="note"], & [data-abb~="code"] { border: 0; border-radius: 16px; } & [data-abb~="media"] { border-radius: 16px; }
+  & [data-abb~="table"] { & th, & td { border-bottom: 1px solid #07213a2b; } }
+  & [data-abb~="foot"] { border: 0; }
+
+  & [data-abb~="art"] { background-image: url("art/swallow.svg"); }
+}

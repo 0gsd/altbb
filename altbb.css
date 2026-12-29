@@ -1,0 +1,178 @@
+/* AltBB: what every ALT starts from. MIT license. https://altbb.org
+
+   An ALT is a set of settings (the --abb-* properties) plus whatever it wants to do on top. This file turns the
+   settings into a design for the hooks (data-abb="card", data-abb="title" and so on). It does nothing at all unless
+   the page is wearing an ALT, so a site's own look is untouched when AltBB is set to "own".
+
+   Load order: this file, then the ALT. Both use the same specificity, so the ALT wins. */
+
+html[data-alt] {
+  /* color */
+  --abb-bg: #ffffff;        --abb-surface: #ffffff;
+  --abb-ink: #111111;       --abb-muted: #5a5a5a;
+  --abb-line: var(--abb-ink);
+  --abb-primary: #1a4fd6;   --abb-on-primary: #ffffff;
+  --abb-secondary: #222222; --abb-on-secondary: #ffffff;
+  --abb-a1: #1a4fd6;        --abb-on-a1: #ffffff;
+  --abb-a2: #d6361a;        --abb-on-a2: #ffffff;
+  --abb-a3: #ffd21a;        --abb-on-a3: #111111;
+  --abb-link: var(--abb-primary);
+  /* type */
+  --abb-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --abb-font-display: var(--abb-font-body);
+  --abb-font-label: var(--abb-font-body);
+  --abb-font-code: ui-monospace, Menlo, Consolas, monospace;
+  --abb-weight-display: 700;
+  --abb-tracking-display: -0.02em;
+  --abb-leading-display: 1.02;
+  --abb-case-display: none;
+  --abb-weight-label: 600;
+  --abb-tracking-label: 0;
+  --abb-case-label: none;
+  --abb-size-body: 1.0625rem;
+  --abb-size-label: 0.8125rem;
+  --abb-size-headline: clamp(2.5rem, 7vw, 5.5rem);
+  --abb-size-heading: clamp(1.6rem, 3.2vw, 2.4rem);
+  --abb-size-title: 1.3rem;
+  --abb-leading: 1.55;
+  /* shape and space */
+  --abb-border: 1px solid var(--abb-line);
+  --abb-radius: 0px;
+  --abb-shadow: none;
+  --abb-width: 72rem;
+  --abb-measure: 38rem;
+  --abb-gutter: clamp(1rem, 4vw, 2.5rem);
+  --abb-gap: 1.5rem;
+  --abb-rhythm: clamp(2.5rem, 6vw, 5rem);
+  --abb-card-pad: 1.4rem;
+  --abb-card-min: 16rem;
+  --abb-art-ratio: 4 / 3;
+
+  background: var(--abb-bg);
+  color: var(--abb-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* No hooks at all still gets you the ALT's colors and type, as quietly as possible: these lose to any rule of yours. */
+:where(html[data-alt] body) { margin: 0; background: var(--abb-bg); color: var(--abb-ink); font: 400 var(--abb-size-body)/var(--abb-leading) var(--abb-font-body); }
+:where(html[data-alt]) :where(h1, h2, h3, h4) { font-family: var(--abb-font-display); font-weight: var(--abb-weight-display); letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); line-height: 1.12; }
+:where(html[data-alt]) :where(a:any-link) { color: var(--abb-link); }
+:where(html[data-alt]) :where(img, svg, video) { max-width: 100%; }
+
+html[data-alt] {
+  & [data-abb], & [data-abb]::before, & [data-abb]::after { box-sizing: border-box; }
+  & :focus-visible { outline: 3px solid var(--abb-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--abb-bg); }
+
+  /* the page and its big parts */
+  & [data-abb~="page"] {
+    display: flow-root; margin: 0; min-height: 100vh; background: var(--abb-bg); color: var(--abb-ink);
+    font: 400 var(--abb-size-body)/var(--abb-leading) var(--abb-font-body);
+  }
+  & [data-abb~="mast"], & [data-abb~="hero"], & [data-abb~="section"], & [data-abb~="foot"] {
+    margin: 0; background: none; color: inherit; border: 0;
+    padding: calc(var(--abb-rhythm) / 2) max(var(--abb-gutter), (100% - var(--abb-width)) / 2);
+  }
+  & [data-abb~="mast"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding-block: 1.1rem; position: relative; }
+  & [data-abb~="brand"] {
+    margin: 0 auto 0 0; color: inherit; text-decoration: none; font: var(--abb-weight-display) 1.45rem/1.1 var(--abb-font-display);
+    letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display);
+  }
+  & [data-abb~="tagline"] { margin: 0; color: var(--abb-muted); font: 400 var(--abb-size-label)/1.4 var(--abb-font-label); }
+  & [data-abb~="nav"] {
+    & ul, & ol { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+    & li { margin: 0; padding: 0; }
+    & a { color: inherit; font: var(--abb-weight-label) var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); text-decoration: none; padding: 0.3rem 0; }
+    & a:hover, & a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  }
+  & [data-abb~="foot"] { border-top: var(--abb-border); font-size: 0.92em; & a { color: inherit; } }
+
+  /* the opening block. If it holds an art slot, words and art sit side by side when there's room. */
+  & [data-abb~="hero"] {
+    padding-block: var(--abb-rhythm); position: relative;
+    &:has(> [data-abb~="art"]) { display: grid; gap: var(--abb-gap) clamp(1.5rem, 5vw, 4rem); }
+    @media (min-width: 52rem) {
+      &:has(> [data-abb~="art"]) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+    }
+    & > * { min-width: 0; }
+  }
+  & [data-abb~="headline"] {
+    margin: 0; color: inherit; font: var(--abb-weight-display) var(--abb-size-headline)/var(--abb-leading-display) var(--abb-font-display);
+    letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); text-wrap: balance; overflow-wrap: break-word;
+  }
+  & [data-abb~="lede"] { margin: 1.1em 0 0; max-width: var(--abb-measure); font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: inherit; }
+  & [data-abb~="art"] { aspect-ratio: var(--abb-art-ratio); min-height: 0; background: none center / contain no-repeat; }
+
+  /* sections, and the list of cards */
+  & [data-abb~="heading"] {
+    margin: 0 0 0.7em; color: inherit; font: var(--abb-weight-display) var(--abb-size-heading)/1.1 var(--abb-font-display);
+    letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); text-wrap: balance;
+  }
+  & [data-abb~="list"] {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--abb-card-min)), 1fr)); gap: var(--abb-gap);
+    margin: 0; padding: 0; list-style: none; counter-reset: abb;
+  }
+  & [data-abb~="card"] {
+    position: relative; min-width: 0; margin: 0; padding: var(--abb-card-pad); counter-increment: abb;
+    color: var(--abb-ink); background: var(--abb-surface); border: var(--abb-border); border-radius: var(--abb-radius); box-shadow: var(--abb-shadow);
+  }
+  & [data-abb~="title"] {
+    margin: 0; color: inherit; font: var(--abb-weight-display) var(--abb-size-title)/1.18 var(--abb-font-display);
+    letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display);
+    & a { color: inherit; text-decoration: none; }
+    & a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  }
+  & [data-abb~="text"] { margin: 0.6em 0 0; color: inherit; }
+  & [data-abb~="meta"] { margin: 0.8em 0 0; color: var(--abb-muted); font: 400 var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); }
+  & [data-abb~="hero"] [data-abb~="meta"]:first-child { margin: 0 0 1.2em; }
+  & [data-abb~="tag"] {
+    display: inline-block; width: max-content; max-width: 100%; margin: 0 0 0.8em; padding: 0.3em 0.6em; color: var(--abb-on-a3); background: var(--abb-a3); border: 0; border-radius: var(--abb-radius);
+    font: var(--abb-weight-label) 0.75rem/1.2 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); text-decoration: none;
+  }
+  & [data-abb~="media"] { display: block; max-width: 100%; height: auto; margin: 0; border: var(--abb-border); border-radius: var(--abb-radius); }
+  & figure[data-abb~="media"] { overflow: hidden; & img { display: block; width: 100%; height: auto; } & figcaption { padding: 0.5em 0.7em; font: 400 var(--abb-size-label)/1.4 var(--abb-font-label); } }
+
+  /* things to press and fill in */
+  & [data-abb~="button"] {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; width: auto; min-height: 2.75rem; margin: 0; padding: 0.6em 1.15em; cursor: pointer;
+    color: var(--abb-on-primary); background: var(--abb-primary); border: var(--abb-border); border-radius: var(--abb-radius); box-shadow: none;
+    font: var(--abb-weight-label) 1rem/1.15 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); text-decoration: none;
+    &:hover { filter: brightness(1.08); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+  & [data-abb~="quiet"] { color: var(--abb-ink); background: transparent; }
+  & [data-abb~="label"] { display: block; margin: 0 0 0.35em; font: var(--abb-weight-label) var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); }
+  & [data-abb~="field"] {
+    width: 100%; min-height: 2.75rem; margin: 0; padding: 0.55em 0.75em; color: var(--abb-ink); background: var(--abb-surface); border: var(--abb-border);
+    border-radius: min(var(--abb-radius), 1rem); font: 400 1rem/1.4 var(--abb-font-body);
+    &::placeholder { color: var(--abb-muted); opacity: 1; }
+  }
+
+  /* running text */
+  & [data-abb~="prose"] {
+    max-width: var(--abb-measure);
+    & > :first-child { margin-top: 0; }
+    & p, & ul, & ol, & dl, & pre, & table, & blockquote { margin: 0 0 1em; }
+    & ul, & ol { padding-left: 1.4em; }
+    & li { margin: 0.25em 0; }
+    & h2, & h3, & h4 { margin: 1.5em 0 0.5em; font-family: var(--abb-font-display); font-weight: var(--abb-weight-display); line-height: 1.15; letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); }
+    & h2 { font-size: 1.6rem; } & h3 { font-size: 1.25rem; } & h4 { font-size: 1.05rem; }
+    & a { color: var(--abb-link); }
+  }
+  & :is([data-abb~="prose"], [data-abb~="note"], [data-abb~="text"]) code { font: 0.9em var(--abb-font-code); }
+  & [data-abb~="code"] {
+    margin: 0 0 1em; padding: 1em 1.1em; overflow: auto; color: var(--abb-on-secondary); background: var(--abb-secondary); border: 0; border-radius: min(var(--abb-radius), 1rem);
+    font: 400 0.9rem/1.55 var(--abb-font-code); text-transform: none; letter-spacing: 0; tab-size: 2; & code { font: inherit; color: inherit; background: none; padding: 0; }
+  }
+  & [data-abb~="quote"] { margin: 1.5em 0; padding: 0 0 0 1.1em; color: inherit; border: 0; border-left: 5px solid var(--abb-a2); font-size: 1.2em; line-height: 1.4; & p { margin: 0 0 0.4em; } }
+  & [data-abb~="note"] { margin: 0 0 1.5em; padding: 1em 1.2em; color: var(--abb-on-secondary); background: var(--abb-secondary); border: var(--abb-border); border-radius: min(var(--abb-radius), 1.2rem); & a { color: inherit; } }
+  & [data-abb~="table"] {
+    width: 100%; margin: 0 0 1.5em; border-collapse: collapse; font-size: 0.96em; background: none;
+    & th, & td { padding: 0.55em 0.75em 0.55em 0; text-align: left; vertical-align: top; border: 0; border-bottom: var(--abb-border); color: inherit; background: none; }
+    & th { font: var(--abb-weight-label) var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); }
+  }
+  & [data-abb~="rule"] { height: 0; margin: var(--abb-gap) 0; border: 0; border-top: var(--abb-border); background: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-alt] [data-abb] { transition: none !important; animation: none !important; }
+}

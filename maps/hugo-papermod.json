@@ -1,0 +1,16 @@
+{
+  "page": "body",
+  "mast": ".header .nav",
+  "brand": ".logo a",
+  "nav": "#menu",
+  "main": ".main",
+  "hero": ".home-info",
+  "headline": ".home-info h1, .post-title, .page-header h1",
+  "lede": ".home-info .entry-content",
+  "card": ".post-entry",
+  "title": ".post-entry .entry-header h2",
+  "text": ".post-entry .entry-content",
+  "meta": ".entry-footer, .post-meta",
+  "prose": ".post-content",
+  "foot": ".footer"
+}

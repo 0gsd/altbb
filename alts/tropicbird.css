@@ -1,0 +1,36 @@
+/* AltBB ALT
+   id: tropicbird
+   name: Tropicbird
+   by: CompelX
+   about: An ocean liner poster for whatever you have going on.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Josefin Sans"; src: url("../fonts/josefin-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+
+html[data-alt="tropicbird"] {
+  --abb-bg: #f7e9cb; --abb-surface: #fdf6e4; --abb-ink: #0b2036; --abb-muted: #0e4f58; --abb-line: #0b2036;
+  --abb-primary: #0b2036; --abb-on-primary: #f7e9cb; --abb-secondary: #0e4f58; --abb-on-secondary: #f7e9cb;
+  --abb-a1: #0e4f58; --abb-on-a1: #f7e9cb; --abb-a2: #e9654a; --abb-on-a2: #0b2036; --abb-a3: #e9654a; --abb-on-a3: #0b2036;
+  --abb-link: #0e4f58;
+  --abb-font-body: "Josefin Sans", "Gill Sans", "Century Gothic", sans-serif;
+  --abb-weight-display: 600; --abb-tracking-display: 0.02em; --abb-case-display: uppercase; --abb-leading-display: 1; --abb-tracking-label: 0.12em; --abb-case-label: uppercase; --abb-size-label: 0.875rem; --abb-size-body: 1.1875rem; --abb-leading: 1.45;
+  --abb-size-headline: clamp(2.3rem, 6.6vw, 5.2rem); --abb-size-title: 1.4rem; --abb-border: 2px solid var(--abb-line); --abb-gap: 2rem; --abb-art-ratio: 5 / 3; --abb-measure: 36rem;
+  --abb-box-bg: #f7e9cb; --abb-box-ink: #0b2036; --abb-box-font: 600 15px/1 "Josefin Sans", sans-serif; --abb-box-hot: #e9654a; --abb-box-on-hot: #0b2036;
+
+  & [data-abb~="mast"] { color: var(--abb-on-primary); background: var(--abb-primary); border-bottom: 6px double var(--abb-a2); }
+  & [data-abb~="mast"] [data-abb~="tagline"] { color: inherit; }
+  & [data-abb~="hero"] { text-align: center; color: var(--abb-on-secondary); background: repeating-conic-gradient(from -4deg at 50% 100%, #0e4f58 0 8deg, #135d66 8deg 16deg); overflow: hidden; & [data-abb~="meta"] { color: inherit; } & p { justify-content: center; }
+    &:has(> [data-abb~="art"]) { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; } & [data-abb~="lede"] { margin-inline: auto; } }
+  & [data-abb~="hero"] > [data-abb~="art"] { width: min(100%, 27rem); margin-inline: auto; aspect-ratio: 4 / 3; background: url("art/tropicbird.svg") center bottom / cover no-repeat; border: 6px solid var(--abb-on-secondary); border-bottom: 0; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+  & [data-abb~="hero"] [data-abb~="button"] { color: var(--abb-on-a2); background: var(--abb-a2); border-color: var(--abb-a2); }
+  & [data-abb~="hero"] [data-abb~="quiet"] { color: var(--abb-on-secondary); background: none; border-color: var(--abb-on-secondary); }
+  & [data-abb~="heading"] { text-align: center; display: flex; align-items: center; justify-content: center; gap: 1.2rem; &::before, &::after { content: ""; flex: 0 1 9rem; height: 9px; background: linear-gradient(var(--abb-a2), var(--abb-a2)) 0 0 / 100% 2px no-repeat, linear-gradient(var(--abb-ink), var(--abb-ink)) 0 100% / 100% 4px no-repeat; } }
+  & [data-abb~="card"] { text-align: center; padding: 2.4rem 1.6rem 2.1rem; 
+    --cut: 16px; clip-path: polygon(0 var(--cut), var(--cut) var(--cut), var(--cut) 0, calc(100% - var(--cut)) 0, calc(100% - var(--cut)) var(--cut), 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, var(--cut) calc(100% - var(--cut)), 0 calc(100% - var(--cut))); border: 0; background: linear-gradient(var(--abb-surface), var(--abb-surface)) 50% 50% / calc(100% - 8px) calc(100% - 2 * var(--cut) - 8px) no-repeat, linear-gradient(var(--abb-surface), var(--abb-surface)) 50% 50% / calc(100% - 2 * var(--cut) - 8px) calc(100% - 8px) no-repeat, var(--abb-ink); }
+  & [data-abb~="tag"] { padding: 0.5em 0.9em 0.3em; }
+  & [data-abb~="button"] { padding: 0.75em 1.5em 0.55em; font-size: 0.95rem; }
+  & [data-abb~="field"] { padding-top: 0.75em; }
+  & [data-abb~="prose"], & form { margin-inline: auto; }
+  & [data-abb~="quote"] { border: 0; border-block: 2px solid var(--abb-line); padding: 0.9em 0 0.6em; text-align: center; }
+  & [data-abb~="foot"] { text-align: center; color: var(--abb-on-primary); background: var(--abb-primary); border-top: 6px double var(--abb-a2); }
+}

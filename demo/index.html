@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AltBB sample page</title>
+<meta name="description" content="One page with every AltBB hook on it.">
+<script src="../altbb.js" data-default="kingfisher"></script>
+</head>
+<body data-abb="page">
+<header data-abb="mast">
+  <a data-abb="brand" href="#top">Pocket Lumber</a>
+  <nav data-abb="nav" aria-label="Main"><ul><li><a href="#shelf" aria-current="page">Shelf</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Ask</a></li></ul></nav>
+  <alt-bb></alt-bb>
+</header>
+<main data-abb="main" id="top">
+  <section data-abb="hero">
+    <div>
+      <p data-abb="meta">A made-up shop, for testing</p>
+      <h1 data-abb="headline">Very small planks for very small plans</h1>
+      <p data-abb="lede">We cut lumber down to the size of a pencil box. You build the thing. Then you have a thing.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:.75rem;margin:1.6rem 0 0"><a data-abb="button" href="#shelf">See the shelf</a> <a data-abb="button quiet" href="#how">How it works</a></p>
+    </div>
+    <div data-abb="art" aria-hidden="true"></div>
+  </section>
+  <section data-abb="section" id="shelf">
+    <h2 data-abb="heading">On the shelf</h2>
+    <div data-abb="list">
+      <article data-abb="card"><p data-abb="tag">Pine</p><h3 data-abb="title"><a href="#ask">The Two by Four</a></h3><p data-abb="text">Two millimeters by four millimeters. It's a joke, but it's also a plank.</p><p data-abb="meta">12 in a bundle</p></article>
+      <article data-abb="card"><p data-abb="tag">Oak</p><h3 data-abb="title"><a href="#ask">A Beam, Sort Of</a></h3><p data-abb="text">Holds up a bookmark. Holds up a whole shelf, if the shelf is for ants.</p><p data-abb="meta">Sold one at a time</p></article>
+      <article data-abb="card"><p data-abb="tag">Birch</p><h3 data-abb="title"><a href="#ask">Plywood, Technically</a></h3><p data-abb="text">Three layers, one glue, zero splinters so far. We keep checking.</p><p data-abb="meta">6 in a bundle</p></article>
+    </div>
+  </section>
+  <section data-abb="section" id="how">
+    <h2 data-abb="heading">How it works</h2>
+    <div data-abb="prose">
+      <p>You pick some wood. We put it in an envelope, because it <a href="#ask">fits in an envelope</a>. That's the whole business.</p>
+      <ul><li>Every plank is sanded on four sides.</li><li>The ends are your problem.</li></ul>
+      <blockquote data-abb="quote"><p>I built a chair for a mouse. There is no mouse.</p></blockquote>
+      <table data-abb="table"><thead><tr><th>Size</th><th>Good for</th></tr></thead><tbody><tr><td>Small</td><td>Fences, for a windowsill</td></tr><tr><td>Smaller</td><td>Ladders, for the fence</td></tr></tbody></table>
+      <pre data-abb="code" tabindex="0"><code>plank --length 40mm --wood oak</code></pre>
+      <p data-abb="note">None of this is for sale. This page exists so an ALT has something to dress.</p>
+    </div>
+  </section>
+  <section data-abb="section" id="ask">
+    <h2 data-abb="heading">Ask us something</h2>
+    <form style="max-width:26rem" onsubmit="return false"><label data-abb="label" for="q">Your question</label><input data-abb="field" id="q" placeholder="Is it real wood?"><p style="margin:1rem 0 0"><button data-abb="button" type="submit">Ask it</button></p></form>
+  </section>
+</main>
+<footer data-abb="foot"><p style="margin:0">Pocket Lumber is not a real shop. <a href="https://altbb.org">AltBB</a> is a real thing.</p></footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* AltBB ALT
+   id: indigo-bunting
+   name: Indigo Bunting
+   by: CompelX
+   about: One color, one typeface, no indoor voice.
+   license: MIT (the fonts have their own: see fonts/README.md)
+*/
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+html[data-alt="indigo-bunting"] {
+  --abb-bg: #1433d6; --abb-surface: #1433d6; --abb-ink: #ffffff; --abb-muted: #dfe4ff; --abb-line: #ffffff;
+  --abb-primary: #ffffff; --abb-on-primary: #1433d6; --abb-secondary: #ffffff; --abb-on-secondary: #1433d6;
+  --abb-a1: #ffffff; --abb-on-a1: #1433d6; --abb-a2: #ffffff; --abb-on-a2: #1433d6; --abb-a3: #ffffff; --abb-on-a3: #1433d6;
+  --abb-link: #ffffff;
+  --abb-font-body: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+  --abb-weight-display: 700; --abb-weight-label: 700; --abb-tracking-display: -0.045em; --abb-leading-display: 0.9; --abb-size-headline: clamp(3.2rem, 12vw, 10.5rem); --abb-size-heading: clamp(2.4rem, 7vw, 5.5rem); --abb-size-title: clamp(1.8rem, 4vw, 3.2rem); --abb-size-body: 1.0625rem; --abb-leading: 1.35; --abb-size-label: 0.9375rem;
+  --abb-border: 3px solid var(--abb-line); --abb-gap: 0; --abb-width: 84rem;
+  --abb-box-border: 2px solid #ffffff; --abb-box-rule: 2px solid #ffffff; --abb-box-bg: #1433d6; --abb-box-ink: #ffffff; --abb-box-font: 700 14px/1 "Helvetica Neue", Helvetica, Inter, sans-serif; --abb-box-hot: #ffffff; --abb-box-on-hot: #1433d6;
+  color-scheme: dark;
+
+  & [data-abb~="hero"]:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); align-items: end; } }
+  & [data-abb~="headline"] { margin-left: -0.05em; }
+  & [data-abb~="lede"] { font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+  & [data-abb~="heading"] { line-height: 0.95; }
+  & [data-abb~="list"] { grid-template-columns: minmax(0, 1fr); border-bottom: var(--abb-border); }
+  & [data-abb~="card"] { border: 0; border-top: var(--abb-border); padding: 1rem 0 1.8rem; @media (min-width: 48rem) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 2rem; align-items: start; & > * { grid-column: 2; margin-top: 0; } & > [data-abb~="title"] { grid-column: 1; grid-row: 1 / span 4; } & > [data-abb~="meta"] { margin-top: 0.8em; } } }
+  & [data-abb~="title"] { line-height: 0.98; }
+  & [data-abb~="tag"] { margin: 0.4em 0 0.6em; padding: 0; color: var(--abb-ink); background: none; font-size: var(--abb-size-label); }
+  & [data-abb~="button"] { font-size: 1.15rem; padding-inline: 1.1em; &:hover { filter: none; color: var(--abb-ink); background: var(--abb-bg); } }
+  & [data-abb~="quiet"]:hover { color: var(--abb-on-primary); background: var(--abb-primary); }
+  & [data-abb~="quote"] { border: 0; padding: 0; font-weight: 700; font-size: 2.2rem; line-height: 1; letter-spacing: -0.04em; }
+
+  & [data-abb~="art"] { background-image: url("art/indigo-bunting.svg"); }
+}
