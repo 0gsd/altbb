@@ -8,6 +8,7 @@
 @font-face { font-family: "Josefin Sans"; src: url("../fonts/josefin-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
 
 html[data-alt="tropicbird"] {
+  --abb-side: light;
   --abb-bg: #f7e9cb; --abb-surface: #fdf6e4; --abb-ink: #0b2036; --abb-muted: #0e4f58; --abb-line: #0b2036;
   --abb-primary: #0b2036; --abb-on-primary: #f7e9cb; --abb-secondary: #0e4f58; --abb-on-secondary: #f7e9cb;
   --abb-a1: #0e4f58; --abb-on-a1: #f7e9cb; --abb-a2: #e9654a; --abb-on-a2: #0b2036; --abb-a3: #e9654a; --abb-on-a3: #0b2036;
@@ -34,3 +35,19 @@ html[data-alt="tropicbird"] {
   & [data-abb~="quote"] { border: 0; border-block: 2px solid var(--abb-line); padding: 0.9em 0 0.6em; text-align: center; }
   & [data-abb~="foot"] { text-align: center; color: var(--abb-on-primary); background: var(--abb-primary); border-top: 6px double var(--abb-a2); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="tropicbird"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #0b2036; --abb-ink: #f7e9cb; --abb-primary: #f7e9cb; --abb-surface: #12304b;
+  --abb-a2: #e9654a; --abb-a1: #8fc1b8; --abb-a3: #e9654a; --abb-secondary: #0a3a47;
+  --abb-muted: #a9cfc8; --abb-link: #8fd0c6; --abb-line: #f7e9cb; --abb-on-primary: #0b2036;
+  --abb-on-secondary: #f7e9cb; --abb-on-a1: #0b2036; --abb-on-a2: #0b2036; --abb-on-a3: #0b2036;
+  --abb-box-bg: #0b2036;
+  --abb-box-ink: #f7e9cb;
+  --abb-box-on-hot: #f7e9cb;
+  & [data-abb~="hero"] { background: repeating-conic-gradient(from -4deg at 50% 100%, #0a3a47 0 8deg, #0d4653 8deg 16deg); }
+  --abb-box-on-hot: #0b2036;
+  & :is([data-abb~="mast"], [data-abb~="foot"]) { color: var(--abb-ink); background: #06131f; }
+}
+/* altALT:end */

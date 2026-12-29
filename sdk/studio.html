@@ -22,7 +22,10 @@
       <label>Made by <input id="by" maxlength="60" placeholder="You, or whatever you go by"></label>
       <label>About it, in one sentence <input id="about" maxlength="140"></label>
     </fieldset>
-    <fieldset><legend>Color</legend><div id="colors"></div></fieldset>
+    <fieldset><legend>Color</legend>
+      <div class="sides"><div role="group" aria-label="Side"><button type="button" data-side="light" aria-pressed="true">Light</button><button type="button" data-side="dark" aria-pressed="false">Dark</button></div><button type="button" id="again" hidden>Work it out again</button></div>
+      <p id="sidenote" role="status"></p>
+      <div id="colors"></div></fieldset>
     <fieldset><legend>Type</legend>
       <label>Big type <select data-font="font-display"></select></label>
       <label>Running text <select data-font="font-body"></select></label>

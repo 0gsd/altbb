@@ -52,6 +52,9 @@ html[data-alt] {
   color: var(--abb-ink);
   -webkit-text-size-adjust: 100%;
 }
+/* The box says which side an ALT is showing. Scrollbars and plain form parts go along with it. */
+html[data-alt][data-abb-side="light"] { color-scheme: light; }
+html[data-alt][data-abb-side="dark"] { color-scheme: dark; }
 
 /* No hooks at all still gets you the ALT's colors and type, as quietly as possible: these lose to any rule of yours. */
 :where(html[data-alt] body) { margin: 0; background: var(--abb-bg); color: var(--abb-ink); font: 400 var(--abb-size-body)/var(--abb-leading) var(--abb-font-body); }

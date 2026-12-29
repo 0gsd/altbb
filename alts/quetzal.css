@@ -11,6 +11,7 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="quetzal"] {
+  --abb-side: dark;
   --abb-bg: #0a0b0a; --abb-surface: #121412; --abb-ink: #f4f4f0; --abb-muted: #a3aaa3; --abb-line: #2d322d;
   --abb-primary: #2be07a; --abb-on-primary: #0a0b0a; --abb-secondary: #1c1f1c; --abb-on-secondary: #f4f4f0;
   --abb-a1: #2be07a; --abb-on-a1: #0a0b0a; --abb-a2: #ff6a5f; --abb-on-a2: #0a0b0a; --abb-a3: #1c1f1c; --abb-on-a3: #2be07a;
@@ -40,3 +41,18 @@ html[data-alt="quetzal"] {
 
   & [data-abb~="art"] { background-image: url("art/quetzal.svg"); }
 }
+
+/* altALT:start. The same look on its light side. */
+html[data-alt="quetzal"][data-abb-side="light"] {
+  --abb-side: light;
+  --abb-bg: #eceee9; --abb-ink: #0a0b0a; --abb-primary: #0a7038; --abb-surface: #ffffff;
+  --abb-a2: #c0261b; --abb-a1: #0a7038; --abb-a3: #1c1f1c; --abb-secondary: #dfe3dd;
+  --abb-muted: #4d554d; --abb-link: #0a7038; --abb-line: #c3c9c2; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #0a0b0a; --abb-on-a1: #ffffff; --abb-on-a2: #ffffff; --abb-on-a3: #2be07a;
+  --abb-box-border: 1px solid #fafffa;
+  --abb-box-rule: 1px solid #fafffa;
+  --abb-box-hot: #0a7038;
+  --abb-box-on-hot: #eceee9;
+  & [data-abb~="headline"] { color: #f4f4f0; }
+}
+/* altALT:end */

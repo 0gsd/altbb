@@ -10,6 +10,7 @@
 @font-face { font-family: "Permanent Marker"; src: url("../fonts/permanent-marker.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 html[data-alt="cockatoo"] {
+  --abb-side: light;
   --abb-bg: #d9f21b; --abb-surface: #ffffff; --abb-ink: #0b0b0b; --abb-muted: #33360f; --abb-line: #0b0b0b;
   --abb-primary: #0b0b0b; --abb-on-primary: #d9f21b; --abb-secondary: #0b0b0b; --abb-on-secondary: #ffffff;
   --abb-a1: #0b0b0b; --abb-on-a1: #ffffff; --abb-a2: #0b0b0b; --abb-on-a2: #d9f21b; --abb-a3: #0b0b0b; --abb-on-a3: #ffffff;
@@ -35,3 +36,19 @@ html[data-alt="cockatoo"] {
 
   & [data-abb~="art"] { background-image: url("art/cockatoo.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="cockatoo"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #0b0b0b; --abb-ink: #f4f7df; --abb-primary: #d9f21b; --abb-surface: #23260f;
+  --abb-a2: #d9f21b; --abb-a1: #d9f21b; --abb-a3: #d9f21b; --abb-secondary: #d9f21b;
+  --abb-muted: #c9cf9a; --abb-link: #d9f21b; --abb-line: #d9f21b; --abb-on-primary: #0b0b0b;
+  --abb-on-secondary: #0b0b0b; --abb-on-a1: #0b0b0b; --abb-on-a2: #0b0b0b; --abb-on-a3: #0b0b0b;
+  --abb-box-bg: #f4f7df;
+  --abb-box-ink: #23260f;
+  --abb-box-line: #23260f;
+  --abb-box-hot: #0b0b0b;
+  --abb-box-on-hot: #f4f7df;
+  & [data-abb~="art"] { background-image: url("art/cockatoo.alt.svg"); }
+}
+/* altALT:end */

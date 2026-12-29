@@ -8,6 +8,7 @@
 @font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="lorikeet"] {
+  --abb-side: light;
   --abb-bg: #b9f3d8; --abb-surface: #fffdf7; --abb-ink: #0b0a09; --abb-muted: #5b4738; --abb-line: #0b0a09;
   --abb-primary: #1c3fe6; --abb-on-primary: #ffffff; --abb-secondary: #3a2212; --abb-on-secondary: #b9f3d8;
   --abb-a1: #00b4f0; --abb-on-a1: #0b0a09; --abb-a2: #ff2a93; --abb-on-a2: #0b0a09; --abb-a3: #ffe500; --abb-on-a3: #0b0a09;
@@ -36,3 +37,24 @@ html[data-alt="lorikeet"] {
 
   & [data-abb~="art"] { background-image: url("art/lorikeet.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="lorikeet"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #07221a; --abb-ink: #fffdf7; --abb-primary: #3553f5; --abb-surface: #12382d;
+  --abb-a2: #ff2a93; --abb-a1: #00b4f0; --abb-a3: #ffe500; --abb-secondary: #4b3121;
+  --abb-muted: #cfc4b8; --abb-link: #9db2ff; --abb-line: #fffdf7; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #b9f3d8; --abb-on-a1: #0b0a09; --abb-on-a2: #0b0a09; --abb-on-a3: #0b0a09;
+  --abb-box-border: 3px solid #fffdf7;
+  --abb-box-rule: 3px solid #fffdf7;
+  --abb-box-shadow: 3px 3px 0 #fffdf7;
+  --abb-box-bg: #12382d;
+  --abb-box-on-hot: #fffdf7;
+  & [data-abb~="page"] { background: var(--abb-bg) radial-gradient(circle, #5b7bff2b 1.5px, transparent 2px) 0 0 / 13px 13px; }
+  & [data-abb~="mast"] { &::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 10.500 6 1.500l6 9 6-9 6 9' fill='none' stroke='%23fffdf7' stroke-width='3'/%3E%3C/svg%3E") repeat-x; } }
+  & [data-abb~="field"] { background: #ffffff; }
+  & [data-abb~="art"] { background-image: url("art/lorikeet.alt.svg"); }
+  --abb-box-on-hot: #07221a;
+  & [data-abb~="field"] { background: var(--abb-bg); }
+}
+/* altALT:end */

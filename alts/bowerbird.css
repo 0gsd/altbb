@@ -11,6 +11,7 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="bowerbird"] {
+  --abb-side: light;
   --abb-bg: #edf1f5; --abb-surface: #fbfcfe; --abb-ink: #0f2a5c; --abb-muted: #465b84; --abb-line: #0f2a5c;
   --abb-primary: #1549c9; --abb-on-primary: #ffffff; --abb-secondary: #0d3b70; --abb-on-secondary: #edf1f5;
   --abb-a1: #c42323; --abb-on-a1: #ffffff; --abb-a2: #1549c9; --abb-on-a2: #ffffff; --abb-a3: #cfe6f7; --abb-on-a3: #0f2a5c;
@@ -38,3 +39,16 @@ html[data-alt="bowerbird"] {
 
   & [data-abb~="art"] { background-image: url("art/bowerbird.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="bowerbird"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #061531; --abb-ink: #e9f1fe; --abb-primary: #1549c9; --abb-surface: #132341;
+  --abb-a2: #1549c9; --abb-a1: #c42323; --abb-a3: #cfe6f7; --abb-secondary: #08376c;
+  --abb-muted: #a6beed; --abb-link: #8ab0fc; --abb-line: #c9d8f3; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #edf1f5; --abb-on-a1: #ffffff; --abb-on-a2: #ffffff; --abb-on-a3: #0f2a5c;
+  --abb-box-border: 1.5px solid #e9f1fe;
+  --abb-box-bg: #132341;
+  & [data-abb~="art"] { background-image: url("art/bowerbird.alt.svg"); }
+}
+/* altALT:end */

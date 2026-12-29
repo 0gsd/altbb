@@ -9,6 +9,7 @@
 @font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 html[data-alt="greenfinch"] {
+  --abb-side: light;
   --abb-bg: #f3f1e5; --abb-surface: transparent; --abb-ink: #1c1b17; --abb-muted: #5b584f; --abb-line: #1c1b17;
   --abb-primary: #1c1b17; --abb-on-primary: #f3f1e5; --abb-secondary: #2b3a30; --abb-on-secondary: #f3f1e5;
   --abb-a1: #a6d8b1; --abb-on-a1: #1c1b17; --abb-a2: #b3261c; --abb-on-a2: #fffaf3; --abb-a3: #efd066; --abb-on-a3: #1c1b17;
@@ -43,3 +44,21 @@ html[data-alt="greenfinch"] {
 
   & [data-abb~="art"] { background-image: url("art/greenfinch.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="greenfinch"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #171612; --abb-ink: #f2f0ea; --abb-primary: #bfbeb8; --abb-a2: #b3261c;
+  --abb-a1: #a6d8b1; --abb-a3: #efd066; --abb-secondary: #2d3c32; --abb-muted: #c1beb3;
+  --abb-link: #fd8d7d; --abb-line: #d9d7d2; --abb-on-primary: #18160e; --abb-on-secondary: #f3f1e5;
+  --abb-on-a1: #1c1b17; --abb-on-a2: #fffaf3; --abb-on-a3: #1c1b17;
+  --abb-box-border: 1px solid #f2f0ea;
+  --abb-box-rule: 1px solid #f2f0ea;
+  --abb-box-bg: #171612;
+  --abb-box-hot: #f2f0ea;
+  --abb-box-on-hot: #171612;
+  & [data-abb~="page"] { background: radial-gradient(circle at 50% 50%, #bed2c2 0 4px, transparent 4.5px) 4px 0 / 14px 1.65rem repeat-y, radial-gradient(circle at 50% 50%, #bed2c2 0 4px, transparent 4.5px) calc(100% - 4px) 0 / 14px 1.65rem repeat-y, repeating-linear-gradient(transparent 0 4.950rem, #100f0b 4.950rem 9.900rem), var(--abb-bg); }
+  & [data-abb~="field"] { background: #fef9f2; }
+  & [data-abb~="art"] { background-image: url("art/greenfinch.alt.svg"); }
+}
+/* altALT:end */

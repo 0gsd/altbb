@@ -9,6 +9,7 @@
 @font-face { font-family: "Special Elite"; src: url("../fonts/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 html[data-alt="magpie"] {
+  --abb-side: light;
   --abb-bg: #d8d8d3; --abb-surface: #f6f6f1; --abb-ink: #0e0e0e; --abb-muted: #4c4c49; --abb-line: #0e0e0e;
   --abb-primary: #0e0e0e; --abb-on-primary: #f6f6f1; --abb-secondary: #1f2452; --abb-on-secondary: #f6f6f1;
   --abb-a1: #1d39c4; --abb-on-a1: #ffffff; --abb-a2: #ff2e88; --abb-on-a2: #0e0e0e; --abb-a3: #e6ff00; --abb-on-a3: #0e0e0e;
@@ -40,3 +41,26 @@ html[data-alt="magpie"] {
 
   & [data-abb~="art"] { background-image: url("art/magpie.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="magpie"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #161616; --abb-ink: #f0f0ec; --abb-primary: #f6f6f1; --abb-surface: #262626;
+  --abb-a2: #ff2e88; --abb-a1: #93a8ff; --abb-a3: #e6ff00; --abb-secondary: #2c3362;
+  --abb-muted: #bdbdb8; --abb-link: #93a8ff; --abb-line: #f0f0ec; --abb-on-primary: #0e0e0e;
+  --abb-on-secondary: #f6f6f1; --abb-on-a1: #0e0e0e; --abb-on-a2: #0e0e0e; --abb-on-a3: #0e0e0e;
+  --abb-box-bg: #000000;
+  --abb-box-on-hot: #000000;
+  --tape: linear-gradient(#00000026, #00000026);
+  & [data-abb~="page"] { background: radial-gradient(circle at 20% 30%, #00000040 0 0.6px, transparent 1px) 0 0 / 7px 9px, radial-gradient(circle at 70% 70%, #00000026 0 0.8px, transparent 1.2px) 0 0 / 23px 19px, var(--abb-bg); }
+  & :is([data-abb~="brand"], [data-abb~="headline"]) { text-shadow: -0.035em 0.01em 0 #2a55c8, 0.03em 0.05em 0 #0000003d; }
+  & [data-abb~="lede"] { box-shadow: 2px 3px 0 #0000003d; }
+  & [data-abb~="card"] { box-shadow: 3px 4px 0 #0000003d, 0 0 0 1px #00000030; }
+  & [data-abb~="prose"], & form { box-shadow: 3px 4px 0 #0000003d, 0 0 0 1px #00000030; }
+  & [data-abb~="field"] { background: #161616; }
+  & [data-abb~="art"] { background-image: url("art/magpie.alt.svg"); }
+  --tape: linear-gradient(#ffffff30, #ffffff30);
+  & [data-abb~="card"] [data-abb~="text"] { color: var(--abb-on-a3); }
+  & [data-abb~="card"] [data-abb~="tag"] { color: var(--abb-on-primary); }
+}
+/* altALT:end */

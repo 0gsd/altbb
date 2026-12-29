@@ -9,6 +9,7 @@
 @font-face { font-family: "Silkscreen"; src: url("../fonts/silkscreen.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 html[data-alt="nightjar"] {
+  --abb-side: dark;
   --abb-bg: #000000; --abb-surface: #000000; --abb-ink: #ffffff; --abb-muted: #00eef0; --abb-line: #1c1ce0;
   --abb-primary: #ffee00; --abb-on-primary: #000000; --abb-secondary: #1c1ce0; --abb-on-secondary: #ffffff;
   --abb-a1: #00eef0; --abb-on-a1: #000000; --abb-a2: #ff3df5; --abb-on-a2: #000000; --abb-a3: #00f05a; --abb-on-a3: #000000;
@@ -41,3 +42,22 @@ html[data-alt="nightjar"] {
 
   & [data-abb~="art"] { background-image: url("art/nightjar.svg"); }
 }
+
+/* altALT:start. The same look on its light side. */
+html[data-alt="nightjar"][data-abb-side="light"] {
+  --abb-side: light;
+  --abb-bg: #ffffff; --abb-ink: #0a0a2a; --abb-primary: #ffee00; --abb-surface: #ffffff;
+  --abb-a2: #c400bb; --abb-a1: #007682; --abb-a3: #007a2e; --abb-secondary: #1c1ce0;
+  --abb-muted: #1c1ce0; --abb-link: #1c1ce0; --abb-line: #1c1ce0; --abb-on-primary: #000000;
+  --abb-on-secondary: #ffffff; --abb-on-a1: #ffffff; --abb-on-a2: #ffffff; --abb-on-a3: #ffffff;
+  --abb-box-line: #0a0a2a;
+  --abb-box-on-hot: #ffffff;
+  & [data-abb~="art"] { background-image: url("art/nightjar.alt.svg"); }
+  --abb-box-on-hot: #0a0a2a;
+  --abb-box-ink: #0a0a2a; --abb-box-line: #0a0a2a; --abb-box-on-hot: #000000;
+  & [data-abb~="mast"] { color: var(--abb-on-secondary); --abb-ink: var(--abb-on-secondary); --abb-muted: var(--abb-on-secondary); --abb-link: var(--abb-on-secondary); }
+  & [data-abb~="foot"] { color: var(--abb-on-secondary); --abb-ink: var(--abb-on-secondary); --abb-muted: var(--abb-on-secondary); --abb-link: var(--abb-on-secondary); }
+  & :is([data-abb~="headline"], [data-abb~="title"]) { color: var(--abb-secondary); }
+  & [data-abb~="table"] th { color: var(--abb-secondary); }
+}
+/* altALT:end */

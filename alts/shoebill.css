@@ -10,6 +10,7 @@
 @font-face { font-family: "Libre Caslon Text"; src: url("../fonts/libre-caslon-text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 
 html[data-alt="shoebill"] {
+  --abb-side: light;
   --abb-bg: #f3ecdc; --abb-surface: #fbf7ec; --abb-ink: #15130f; --abb-muted: #57503f; --abb-line: #15130f;
   --abb-primary: #15130f; --abb-on-primary: #f3ecdc; --abb-secondary: #a9c6d6; --abb-on-secondary: #15130f;
   --abb-a1: #a9c6d6; --abb-on-a1: #15130f; --abb-a2: #15130f; --abb-on-a2: #f3ecdc; --abb-a3: #a9c6d6; --abb-on-a3: #15130f;
@@ -33,3 +34,18 @@ html[data-alt="shoebill"] {
 
   & [data-abb~="art"] { background-image: url("art/shoebill.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="shoebill"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #10161d; --abb-ink: #f3ecdc; --abb-primary: #f3ecdc; --abb-surface: #18212a;
+  --abb-a2: #f3ecdc; --abb-a1: #a9c6d6; --abb-a3: #a9c6d6; --abb-secondary: #a9c6d6;
+  --abb-muted: #b9c3c9; --abb-link: #f3ecdc; --abb-line: #f3ecdc; --abb-on-primary: #10161d;
+  --abb-on-secondary: #15130f; --abb-on-a1: #15130f; --abb-on-a2: #10161d; --abb-on-a3: #15130f;
+  --abb-box-border: 1px solid #f3ecdc;
+  --abb-box-rule: 1px solid #f3ecdc;
+  --abb-box-on-hot: #f3ecdc;
+  & [data-abb~="art"] { background-image: url("art/shoebill.alt.svg"); }
+  --abb-box-on-hot: #10161d;
+}
+/* altALT:end */

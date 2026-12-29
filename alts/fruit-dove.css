@@ -8,6 +8,7 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="fruit-dove"] {
+  --abb-side: dark;
   --abb-bg: #0f3d2c; --abb-surface: transparent; --abb-ink: #ffffff; --abb-muted: #f7c6ce; --abb-line: #3e6a58;
   --abb-primary: #f7c6ce; --abb-on-primary: #0f3d2c; --abb-secondary: #f7c6ce; --abb-on-secondary: #0f3d2c;
   --abb-a1: #ffffff; --abb-on-a1: #0f3d2c; --abb-a2: #f7c6ce; --abb-on-a2: #0f3d2c; --abb-a3: #f7c6ce; --abb-on-a3: #0f3d2c;
@@ -35,3 +36,21 @@ html[data-alt="fruit-dove"] {
 
   & [data-abb~="art"] { background-image: url("art/fruit-dove.svg"); }
 }
+
+/* altALT:start. The same look on its light side. */
+html[data-alt="fruit-dove"][data-abb-side="light"] {
+  --abb-side: light;
+  --abb-bg: #fbdde2; --abb-ink: #0f3d2c; --abb-primary: #0f3d2c; --abb-a2: #0f3d2c;
+  --abb-a1: #ffffff; --abb-a3: #0f3d2c; --abb-secondary: #0f3d2c; --abb-muted: #3b5a4c;
+  --abb-link: #0f3d2c; --abb-line: #d39aa6; --abb-on-primary: #fbdde2; --abb-on-secondary: #f7c6ce;
+  --abb-on-a1: #0f3d2c; --abb-on-a2: #fbdde2; --abb-on-a3: #fbdde2;
+  --abb-box-bg: #0f3d2c;
+  --abb-box-ink: #fbdde2;
+  --abb-box-rule: 1.5px solid #fbdde2;
+  --abb-box-hot: #0f3d2c;
+  --abb-box-on-hot: #fbdde2;
+  & [data-abb~="field"] { &::placeholder { color: #caa1a9; } }
+  & [data-abb~="art"] { background-image: url("art/fruit-dove.alt.svg"); }
+  & [data-abb~="card"]:nth-child(3n) [data-abb~="tag"] { color: var(--abb-on-a1); }
+}
+/* altALT:end */

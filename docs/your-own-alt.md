@@ -78,6 +78,29 @@ It's an SVG with `viewBox="0 0 36 24"`, next to the CSS, with the same name. Peo
 </svg>
 ```
 
+## Its other side {#sides}
+
+Every ALT has a light side and a dark side. You make one, and the other is its altALT. If you do nothing, the box works the other side out from your colors, and it's usually decent. To choose it yourself, press Dark (or Light) in the Studio and change what you like. Or, by hand:
+
+```sh
+node altbb/sdk/altalt.mjs looks/heron.css
+```
+
+That adds a block to the end of your file, and it draws `heron.alt.svg`, the thumbnail for that side:
+
+```css
+html[data-alt="heron"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #14191d;
+  --abb-ink: #e9eff3;
+  /* ...and any color you wrote straight into a rule, turned round */
+}
+```
+
+Edit it all you want. Running the command again starts that block over, so save your changes first. The line `--abb-side: light;` in your main block says which side you made it on.
+
+Palette swaps need nothing from you. They work best when your rules use the settings (`var(--abb-a1)`) and not colors typed out twice.
+
 ## Fonts and pictures {#fonts}
 
 - The [fonts folder](https://github.com/0gsd/altbb/tree/main/fonts) has 24 open-licensed typefaces you can use. Copy the `@font-face` lines from any ALT that uses the one you want, and fix the path if your file lives somewhere else.

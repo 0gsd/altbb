@@ -7,6 +7,8 @@
 */
 
 html[data-alt="starter"] {
+  --abb-side: light;         /* the side these colors are for: light or dark */
+
   /* color. Text needs a contrast of 4.5 to 1 or better: "on" colors go on top of their partners. */
   --abb-bg: #f4f1ea;         /* the page */
   --abb-surface: #ffffff;    /* cards and fields */

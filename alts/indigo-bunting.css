@@ -8,6 +8,7 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="indigo-bunting"] {
+  --abb-side: dark;
   --abb-bg: #1433d6; --abb-surface: #1433d6; --abb-ink: #ffffff; --abb-muted: #dfe4ff; --abb-line: #ffffff;
   --abb-primary: #ffffff; --abb-on-primary: #1433d6; --abb-secondary: #ffffff; --abb-on-secondary: #1433d6;
   --abb-a1: #ffffff; --abb-on-a1: #1433d6; --abb-a2: #ffffff; --abb-on-a2: #1433d6; --abb-a3: #ffffff; --abb-on-a3: #1433d6;
@@ -32,3 +33,20 @@ html[data-alt="indigo-bunting"] {
 
   & [data-abb~="art"] { background-image: url("art/indigo-bunting.svg"); }
 }
+
+/* altALT:start. The same look on its light side. */
+html[data-alt="indigo-bunting"][data-abb-side="light"] {
+  --abb-side: light;
+  --abb-bg: #ffffff; --abb-ink: #1433d6; --abb-primary: #1433d6; --abb-surface: #ffffff;
+  --abb-a2: #1433d6; --abb-a1: #1433d6; --abb-a3: #1433d6; --abb-secondary: #1433d6;
+  --abb-muted: #3b51c9; --abb-link: #1433d6; --abb-line: #1433d6; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #ffffff; --abb-on-a1: #ffffff; --abb-on-a2: #ffffff; --abb-on-a3: #ffffff;
+  --abb-box-border: 2px solid #1433d6;
+  --abb-box-rule: 2px solid #1433d6;
+  --abb-box-bg: #ffffff;
+  --abb-box-ink: #1433d6;
+  --abb-box-hot: #1433d6;
+  --abb-box-on-hot: #ffffff;
+  & [data-abb~="art"] { background-image: url("art/indigo-bunting.alt.svg"); }
+}
+/* altALT:end */

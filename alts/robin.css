@@ -11,6 +11,7 @@
 @font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 html[data-alt="robin"] {
+  --abb-side: light;
   --abb-bg: #eee7d8; --abb-surface: transparent; --abb-ink: #17140f; --abb-muted: #5a5246; --abb-line: #17140f;
   --abb-primary: #17140f; --abb-on-primary: #f8f3e8; --abb-secondary: #22324d; --abb-on-secondary: #f8f3e8;
   --abb-a1: #c4983c; --abb-on-a1: #17140f; --abb-a2: #b0201a; --abb-on-a2: #ffffff; --abb-a3: transparent; --abb-on-a3: #a81d17;
@@ -43,3 +44,21 @@ html[data-alt="robin"] {
 
   & [data-abb~="art"] { background-image: url("art/robin.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="robin"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #1a150b; --abb-ink: #f4efe8; --abb-primary: #c1bdb6; --abb-a2: #b0201a;
+  --abb-a1: #c4983c; --abb-secondary: #283853; --abb-muted: #c6bcaf; --abb-link: #fc8d7f;
+  --abb-line: #dbd7d0; --abb-on-primary: #19160e; --abb-on-secondary: #f8f3e8; --abb-on-a1: #17140f;
+  --abb-on-a2: #ffffff; --abb-on-a3: #fc8d7f;
+  --abb-box-border: 1px solid #f4efe8;
+  --abb-box-rule: 1px solid #f4efe8;
+  --abb-box-bg: #19160e;
+  --abb-box-hot: #fc8d7f;
+  & [data-abb~="page"] { background: repeating-linear-gradient(0deg, #f4efe808 0 1px, transparent 1px 3px), var(--abb-bg); }
+  & [data-abb~="field"] { background: #19160e; }
+  & [data-abb~="art"] { background-image: url("art/robin.alt.svg"); }
+  --abb-box-on-hot: #1a150b;
+}
+/* altALT:end */

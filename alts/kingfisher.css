@@ -10,6 +10,7 @@
 @font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 html[data-alt="kingfisher"] {
+  --abb-side: light;
   --abb-bg: #ffffff; --abb-surface: #ffffff; --abb-ink: #1a2f86; --abb-muted: #4a5a9e; --abb-line: #1a2f86;
   --abb-primary: #ff7f32; --abb-on-primary: #14246b; --abb-secondary: #1a2f86; --abb-on-secondary: #ffffff;
   --abb-a1: #1a2f86; --abb-on-a1: #ffffff; --abb-a2: #ff7f32; --abb-on-a2: #14246b; --abb-a3: #dfe6ff; --abb-on-a3: #1a2f86;
@@ -32,7 +33,18 @@ html[data-alt="kingfisher"] {
   & [data-abb~="tag"] { float: right; margin: 0.4rem 0 0 0.75rem; padding: 0.15em 0.5em; background: none; border: 1.5px solid var(--abb-line); color: var(--abb-ink); }
   & [data-abb~="button"] { border-color: var(--abb-line); font-family: var(--abb-font-body); font-size: 1.1rem; &:hover { filter: none; background: var(--abb-secondary); color: var(--abb-on-secondary); } }
   & [data-abb~="quote"] { border-left: 0; padding: 0 0 0 2.2rem; position: relative; &::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--abb-a2); border: var(--abb-border); } }
-  & [data-abb~="note"] { color: var(--abb-ink); background: var(--abb-a3); }
+  & [data-abb~="note"] { color: var(--abb-on-a3); background: var(--abb-a3); }
 
   & [data-abb~="art"] { background-image: url("art/kingfisher.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="kingfisher"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #0a1331; --abb-ink: #eaf0fe; --abb-primary: #ff7f32; --abb-surface: #0a1331;
+  --abb-a2: #ff7f32; --abb-a1: #a3bcfc; --abb-a3: #dfe6ff; --abb-secondary: #a3bcfc;
+  --abb-muted: #a7baff; --abb-link: #91aefb; --abb-line: #ccd7f3; --abb-on-primary: #14246b;
+  --abb-on-secondary: #161616; --abb-on-a1: #161616; --abb-on-a2: #14246b; --abb-on-a3: #1a2f86;
+  & [data-abb~="art"] { background-image: url("art/kingfisher.alt.svg"); }
+}
+/* altALT:end */

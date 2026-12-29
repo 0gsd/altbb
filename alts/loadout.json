@@ -2,132 +2,154 @@
  {
   "id": "kingfisher",
   "name": "Kingfisher",
+  "side": "light",
   "by": "CompelX",
   "about": "An instruction manual that is fond of you. Blue line work, one orange spot, everything numbered."
  },
  {
   "id": "budgie",
   "name": "Budgie",
+  "side": "light",
   "by": "CompelX",
   "about": "Loud, tilted and stacked too high. It will probably be fine."
  },
  {
   "id": "nightjar",
   "name": "Nightjar",
+  "side": "dark",
   "by": "CompelX",
   "about": "A teletext page that never went off the air. Best read after midnight."
  },
  {
   "id": "fruit-dove",
   "name": "Fruit Dove",
+  "side": "dark",
   "by": "CompelX",
   "about": "Deep green, pale pink, and circles until further notice."
  },
  {
   "id": "cockatoo",
   "name": "Cockatoo",
+  "side": "light",
   "by": "CompelX",
   "about": "A flyer from the office copier, run off when nobody was looking."
  },
  {
   "id": "zebra-finch",
   "name": "Zebra Finch",
+  "side": "light",
   "by": "CompelX",
   "about": "Quiet. One orange dot does the talking."
  },
  {
   "id": "crossbill",
   "name": "Crossbill",
+  "side": "light",
   "by": "CompelX",
   "about": "Knitted, more or less. Two yarns, one accent, no dropped stitches that we know of."
  },
  {
   "id": "tropicbird",
   "name": "Tropicbird",
+  "side": "light",
   "by": "CompelX",
   "about": "An ocean liner poster for whatever you have going on."
  },
  {
   "id": "hummingbird",
   "name": "Hummingbird",
+  "side": "dark",
   "by": "CompelX",
   "about": "A warehouse flyer with the volume all the way up."
  },
  {
   "id": "quetzal",
   "name": "Quetzal",
+  "side": "dark",
   "by": "CompelX",
   "about": "A trading floor for things that are not worth trading. Named after a bird that is also a currency."
  },
  {
   "id": "indigo-bunting",
   "name": "Indigo Bunting",
+  "side": "dark",
   "by": "CompelX",
   "about": "One color, one typeface, no indoor voice."
  },
  {
   "id": "coot",
   "name": "Coot",
+  "side": "light",
   "by": "CompelX",
   "about": "A web page with nothing to hide and nothing to wear."
  },
  {
   "id": "shoebill",
   "name": "Shoebill",
+  "side": "light",
   "by": "CompelX",
   "about": "A very serious engraving of whatever this is."
  },
  {
   "id": "lorikeet",
   "name": "Lorikeet",
+  "side": "light",
   "by": "CompelX",
   "about": "Mint, magenta, cyan and no regrets. Outlines you could trip on."
  },
  {
   "id": "woodpecker",
   "name": "Woodpecker",
+  "side": "light",
   "by": "CompelX",
   "about": "A railway timetable. Black, white, signal red, on time."
  },
  {
   "id": "greenfinch",
   "name": "Greenfinch",
+  "side": "light",
   "by": "CompelX",
   "about": "A terminal session on green-bar paper. One typeface, one size, no hurry."
  },
  {
   "id": "robin",
   "name": "Robin",
+  "side": "light",
   "by": "CompelX",
   "about": "The morning edition. Newsprint, hairline rules, one spot of red."
  },
  {
   "id": "bowerbird",
   "name": "Bowerbird",
+  "side": "light",
   "by": "CompelX",
   "about": "A set of drawings by a bird who collects blue things and builds."
  },
  {
   "id": "magpie",
   "name": "Magpie",
+  "side": "light",
   "by": "CompelX",
   "about": "A zine made of other paper. Taped, stamped, highlighted, slightly crooked."
  },
  {
   "id": "swallow",
   "name": "Swallow",
+  "side": "light",
   "by": "CompelX",
   "about": "The glossy, optimistic internet of 2005. The sky is included."
  },
  {
   "id": "teal",
   "name": "Teal",
+  "side": "light",
   "by": "CompelX",
   "about": "A desktop from 1995. Everything is a window, and every window has a title bar."
  },
  {
   "id": "galah",
   "name": "Galah",
+  "side": "light",
   "by": "CompelX",
   "about": "A blog from 2008 with \"a lot of feelings.\" Hot pink, highlighter yellow, and Arial, on purpose."
  }

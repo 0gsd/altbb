@@ -8,6 +8,7 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="woodpecker"] {
+  --abb-side: light;
   --abb-bg: #ffffff; --abb-surface: #f3f3f1; --abb-ink: #111214; --abb-muted: #5d5f63; --abb-line: #111214;
   --abb-primary: #d9000d; --abb-on-primary: #ffffff; --abb-secondary: #14233c; --abb-on-secondary: #ffffff;
   --abb-a1: #0b6fd0; --abb-on-a1: #ffffff; --abb-a2: #008437; --abb-on-a2: #ffffff; --abb-a3: #ffd100; --abb-on-a3: #111214;
@@ -35,3 +36,17 @@ html[data-alt="woodpecker"] {
 
   & [data-abb~="art"] { background-image: url("art/woodpecker.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="woodpecker"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #151618; --abb-ink: #eff0f3; --abb-primary: #d9000d; --abb-surface: #232426;
+  --abb-a2: #008437; --abb-a1: #0b6fd0; --abb-a3: #ffd100; --abb-secondary: #283853;
+  --abb-muted: #bbbec2; --abb-link: #fb8d80; --abb-line: #d6d7da; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #ffffff; --abb-on-a1: #ffffff; --abb-on-a2: #ffffff; --abb-on-a3: #111214;
+  --abb-box-border: 1.5px solid #eff0f3;
+  --abb-box-on-hot: #151618;
+  & [data-abb~="art"] { background-image: url("art/woodpecker.alt.svg"); }
+  --abb-box-on-hot: #eff0f3;
+}
+/* altALT:end */

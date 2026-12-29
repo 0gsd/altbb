@@ -11,6 +11,7 @@
 @font-face { font-family: "Space Mono"; src: url("../fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 html[data-alt="hummingbird"] {
+  --abb-side: dark;
   --abb-bg: #07060b; --abb-surface: #110d1c; --abb-ink: #f1eeff; --abb-muted: #b7aed6; --abb-line: #4a2f8f;
   --abb-primary: #c6ff1a; --abb-on-primary: #07060b; --abb-secondary: #2a1160; --abb-on-secondary: #f1eeff;
   --abb-a1: #7b2cff; --abb-on-a1: #ffffff; --abb-a2: #ff5a1f; --abb-on-a2: #07060b; --abb-a3: #c6ff1a; --abb-on-a3: #07060b;
@@ -37,3 +38,25 @@ html[data-alt="hummingbird"] {
 
   & [data-abb~="art"] { background-image: url("art/hummingbird.svg"); }
 }
+
+/* altALT:start. The same look on its light side. */
+html[data-alt="hummingbird"][data-abb-side="light"] {
+  --abb-side: light;
+  --abb-bg: #f6f1ff; --abb-ink: #1b1030; --abb-primary: #6a1be0; --abb-surface: #ffffff;
+  --abb-a2: #ff7a45; --abb-a1: #c6ff1a; --abb-a3: #c6ff1a; --abb-secondary: #e4d9ff;
+  --abb-muted: #5a4a7a; --abb-link: #5a12d0; --abb-line: #c9b3f5; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #2a1160; --abb-on-a1: #1b1030; --abb-on-a2: #1b1030; --abb-on-a3: #1b1030;
+  --abb-box-border: 1.5px solid #6a1be0;
+  --abb-box-rule: 1.5px solid #6a1be0;
+  --abb-box-ink: #6a1be0;
+  --abb-box-bg: #f6f1ff;
+  --abb-box-hot: #6a1be0;
+  --abb-box-on-hot: #f6f1ff;
+  --heat: linear-gradient(100deg, #6a1be0, #a8168e 32%, #cc3700 52%, #c01870 74%, #6a1be0);
+  & [data-abb~="page"] { background: radial-gradient(60rem 34rem at 85% 4%, #d9c4ff 0, transparent 70%), radial-gradient(48rem 34rem at 0 55%, #ffd9c4 0, transparent 70%), var(--abb-bg); }
+  & [data-abb~="card"] { background: linear-gradient(var(--abb-surface), var(--abb-surface)) padding-box, linear-gradient(140deg, #6a1be0, #c6ff1a 45%, #cc3700) border-box; &:hover { box-shadow: 0 0 34px #c6ff1a99; } }
+  & [data-abb~="quiet"] { background: #6a1be022; }
+  & [data-abb~="foot"] { background: linear-gradient(90deg, #6a1be0, #cc3700, #c6ff1a) 0 0 / 100% 3px no-repeat; }
+  & [data-abb~="art"] { background-image: url("art/hummingbird.alt.svg"); }
+}
+/* altALT:end */

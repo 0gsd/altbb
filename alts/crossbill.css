@@ -9,6 +9,7 @@
 @font-face { font-family: "Kumbh Sans"; src: url("../fonts/kumbh-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="crossbill"] {
+  --abb-side: light;
   --abb-bg: #f3ebda; --abb-surface: #fbf6ea; --abb-ink: #16264a; --abb-muted: #4c587a; --abb-line: #16264a;
   --abb-primary: #b3213a; --abb-on-primary: #ffffff; --abb-secondary: #16264a; --abb-on-secondary: #f3ebda;
   --abb-a1: #16264a; --abb-on-a1: #f3ebda; --abb-a2: #b3213a; --abb-on-a2: #ffffff; --abb-a3: #b3213a; --abb-on-a3: #ffffff;
@@ -32,3 +33,18 @@ html[data-alt="crossbill"] {
 
   & [data-abb~="art"] { background-image: url("art/crossbill.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="crossbill"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #16264a; --abb-ink: #f3ebda; --abb-primary: #c62a44; --abb-surface: #1d3160;
+  --abb-a2: #ff8a94; --abb-a1: #f3ebda; --abb-a3: #c62a44; --abb-secondary: #0e1933;
+  --abb-muted: #c3c9dc; --abb-link: #ffa3ab; --abb-line: #f3ebda; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #f3ebda; --abb-on-a1: #16264a; --abb-on-a2: #16264a; --abb-on-a3: #ffffff;
+  --abb-box-border: 3px solid #f3ebda;
+  --abb-box-hot: #c62a44;
+  --yoke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30' shape-rendering='crispEdges'%3E%3Cpath fill='%23f3ebda' d='M0 0h48v30H0z'/%3E%3Cpath fill='%2316264a' d='M0 6h6v6H0zM42 6h6v6h-6zM6 12h6v6H6zM36 12h6v6h-6zM12 18h6v6h-6zM30 18h6v6h-6zM18 12h12v6H18zM21 6h6v6h-6z'/%3E%3Cpath fill='%23c62a44' d='M0 18h6v6H0zM42 18h6v6h-6z'/%3E%3C/svg%3E");
+  & [data-abb~="page"] { background: var(--abb-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none' stroke='%23f3ebda' stroke-opacity='.07' stroke-width='1.500'%3E%3Cpath d='m0 0 6 6 6-6M0 10l6 6 6-6M0-10l6 6 6-6'/%3E%3C/svg%3E"); }
+  & [data-abb~="art"] { background-image: url("art/crossbill.alt.svg"); }
+}
+/* altALT:end */

@@ -7,6 +7,7 @@
 */
 
 html[data-alt="galah"] {
+  --abb-side: light;
   --abb-bg: #ffffff; --abb-surface: #ffffff; --abb-ink: #000000; --abb-muted: #505050; --abb-line: #004dff;
   --abb-primary: #004dff; --abb-on-primary: #ffffff; --abb-secondary: #dfff00; --abb-on-secondary: #0038c2;
   --abb-a1: #ff0096; --abb-on-a1: #000000; --abb-a2: #04ff00; --abb-on-a2: #000000; --abb-a3: #04ff00; --abb-on-a3: #000000;
@@ -41,3 +42,19 @@ html[data-alt="galah"] {
 
   & [data-abb~="art"] { background-image: url("art/galah.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="galah"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #000000; --abb-ink: #ffffff; --abb-primary: #004dff; --abb-surface: #000000;
+  --abb-a2: #04ff00; --abb-a1: #ff0096; --abb-a3: #04ff00; --abb-secondary: #dfff00;
+  --abb-muted: #c2c2c2; --abb-link: #d08bff; --abb-line: #4d82ff; --abb-on-primary: #ffffff;
+  --abb-on-secondary: #0038c2; --abb-on-a1: #000000; --abb-on-a2: #000000; --abb-on-a3: #000000;
+  & [data-abb~="aside"] { & [data-abb~="heading"] { color: #ff5cbd; } & a:not(:where([data-abb])) { color: #bbbbbb; } }
+  & [data-abb~="quote"] { color: #ff5cbd; }
+  --abb-box-bg: #ffffff; --abb-box-ink: #000000; --abb-box-border: 2px solid #000000; --abb-box-rule: 2px solid #000000;
+  & [data-abb~="heading"] { color: var(--abb-ink); }
+  & [data-abb~="aside"] [data-abb~="heading"] { color: #ff5cbd; }
+  & [data-abb~="aside"] a:not(:where([data-abb])):hover { color: var(--abb-ink); }
+}
+/* altALT:end */

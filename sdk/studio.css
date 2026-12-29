@@ -22,3 +22,4 @@ button.go { color: #14246b; background: var(--spot); } :focus-visible { outline:
 #check { max-height: 9rem; overflow: auto; padding: 0 1rem 0.7rem; } #check p { margin: 0 0 0.2rem; } #check .bad { color: #a51d10; } #check .ok { color: #10602f; } #check .meh { color: #4a5272; }
 #frame { flex: 1; min-height: 20rem; padding: 0 1rem 1rem; text-align: center; } iframe { width: 100%; height: 100%; background: #fff; border: 1px solid var(--line); }
 @media (max-width: 52rem) { main { display: block; height: auto; } #tools { border: 0; } #stage { border-bottom: 1px solid var(--line); } main { display: flex; flex-direction: column-reverse; } #frame { flex: none; } iframe { height: 65vh; } header p { margin: 0; } }
+.sides { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; } .sides > div { display: flex; } .sides > div button + button { margin-left: -1px; } #sidenote { margin: 0 0 0.6rem; }

@@ -118,7 +118,7 @@ The second value is what you get when no ALT is on. You can also aim at one ALT:
 html[data-alt="nightjar"] .price { text-shadow: 0 0 8px currentColor; }
 ```
 
-Or at a size, if something needs help when it's big: `html[data-abb-size="150"]`. That attribute is only there when the size isn't 100%.
+Or at one side: `html[data-abb-side="dark"]`. Or at a size, if something needs help when it's big: `html[data-abb-size="150"]`. That attribute is only there when the size isn't 100%.
 
 | Property | What it is |
 |---|---|
@@ -143,20 +143,28 @@ Or at a size, if something needs help when it's big: `html[data-abb-size="150"]`
 ```js
 AltBB.alt;                       // "kingfisher"
 AltBB.size;                      // 100
-AltBB.alts;                      // [{ id, name, css, thumb }, ...]
+AltBB.side;                      // "light" or "dark"
+AltBB.system;                    // true while it follows the visitor's system
+AltBB.palette;                   // "" or the name of a swapped palette, like "triad-212"
+AltBB.alts;                      // [{ id, name, side, css, thumb }, ...]
 
 AltBB.set("nightjar");           // a promise. It settles once the ALT is loaded and on.
 AltBB.resize(120);
 AltBB.reset();                   // back to 100%
+
+AltBB.flip();                    // to the other side
+AltBB.setSide("system");         // or "light", "dark", or "" for the side each ALT was made on
+AltBB.swap();                    // a new palette. AltBB.swap("triad-212") for that one again
+AltBB.unswap();                  // back to the ALT's own colors
 
 AltBB.token("a2");               // "#f04e12": read any --abb-* setting
 AltBB.hooks({ card: ".tile" });  // add hooks later
 AltBB.add("/looks/my-alt.css");  // add one of your own
 AltBB.remove("teal");            // take one off the menu
 
-AltBB.on(({ what, alt, name, size }) => {
-  // what is "alt" or "size"
-  if (what === "alt") redrawTheChart(AltBB.token("a1"));
+AltBB.on(({ what, alt, name, size, side, system, palette }) => {
+  // what is "alt", "side", "palette" or "size"
+  if (what !== "size") redrawTheChart(AltBB.token("a1"));
 });
 ```
 

@@ -1,3 +1,5 @@
+import { sides, settings } from "./altalt.mjs";
+
 // Check an ALT before you ship or submit it:   node sdk/check.mjs path/to/my-alt.css
 // The same checks run in the browser, on use.altbb.org and on the submission form.
 
@@ -69,10 +71,12 @@ export function check(css, { strict = true, files = [] } = {}) {
     if (names.length) warnings.push(`Start animation names with ${h.id}-, so they don't collide: ${names.join(", ")}.`);
   }
 
-  const token = (n) => (new RegExp(`--abb-${n}:\\s*(#[0-9a-f]{3,8})\\b`, "i").exec(code) || [])[1];
-  for (const [a, b, what] of [["ink", "bg", "Text on the page"], ["ink", "surface", "Text on cards"], ["muted", "bg", "Quiet text on the page"], ["muted", "surface", "Quiet text on cards"], ["link", "bg", "Links"], ["on-primary", "primary", "Buttons"], ["on-secondary", "secondary", "Notes and code"], ["on-a3", "a3", "Tags"]]) {
-    const x = token(a), y = token(b);
-    if (x && y && contrast(x, y) < 4.5) (strict ? errors : warnings).push(`${what} is hard to read: ${x} on ${y} is ${contrast(x, y).toFixed(1)} to 1. Aim for 4.5 or more.`);
+  const two = h.id ? sides(css) : { own: "light", other: "dark", alt: null };
+  if (h.id && !two.alt) warnings.push(`It has no ${two.other} side yet, so the box works one out. To pick the colors yourself, press "${two.other === "dark" ? "Dark" : "Light"}" in the Studio, or run sdk/altalt.mjs.`);
+  const ours = h.id ? settings(css) : {}, theirs = two.alt ? settings(css, two.alt) : null;
+  for (const side of theirs ? [null, two.alt] : [null]) for (const [a, b, what] of [["ink", "bg", "Text on the page"], ["ink", "surface", "Text on cards"], ["muted", "bg", "Quiet text on the page"], ["muted", "surface", "Quiet text on cards"], ["link", "bg", "Links"], ["on-primary", "primary", "Buttons"], ["on-secondary", "secondary", "Notes and code"], ["on-a3", "a3", "Tags"]]) {
+    const c = side ? theirs : ours, x = c[a] && "#" + c[a], y = (c[b] || c.bg) && "#" + (c[b] || c.bg);
+    if (x && y && contrast(x, y) < 4.5) (strict ? errors : warnings).push(`${side ? `On its ${side} side: ${what[0].toLowerCase() + what.slice(1)}` : what} is hard to read: ${x} on ${y} is ${contrast(x, y).toFixed(1)} to 1. Aim for 4.5 or more.`);
   }
   for (const n of ["bg", "surface", "ink", "primary", "on-primary"]) if (!new RegExp(`--abb-${n}\\s*:`).test(code)) warnings.push(`--abb-${n} isn't set, so it falls back to the plain default.`);
   return { errors: [...new Set(errors)], warnings, header: h };
@@ -103,7 +107,7 @@ if (typeof process !== "undefined" && process.argv[1] && import.meta.url === new
   let bad = 0;
   const args = process.argv.slice(2), local = args.includes("--local");
   for (const file of args.filter((a) => !a.startsWith("--"))) {
-    const css = readFileSync(file, "utf8"), art = [...css.matchAll(/url\("(art\/[a-z0-9-]+\.svg)"\)/g)].map((m) => m[1]);
+    const css = readFileSync(file, "utf8"), art = [...css.matchAll(/url\("(art\/[a-z0-9-]+(?:\.alt)?\.svg)"\)/g)].map((m) => m[1]);
     const r = check(css, { strict: !local, files: art.filter((a) => existsSync(join(dirname(file), a))) });
     const thumb = file.replace(/\.css$/, ".svg");
     if (existsSync(thumb)) r.errors.push(...checkThumb(readFileSync(thumb, "utf8")).errors);

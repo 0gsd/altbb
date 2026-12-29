@@ -8,6 +8,7 @@
 @font-face { font-family: "Hanken Grotesk"; src: url("../fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 html[data-alt="zebra-finch"] {
+  --abb-side: light;
   --abb-bg: #e3e2de; --abb-surface: #f3f2ef; --abb-ink: #262625; --abb-muted: #565552; --abb-line: #c2c0ba;
   --abb-primary: #262625; --abb-on-primary: #f3f2ef; --abb-secondary: #f3f2ef; --abb-on-secondary: #262625;
   --abb-a1: #565552; --abb-on-a1: #ffffff; --abb-a2: #f04e12; --abb-on-a2: #1c0a02; --abb-a3: #e3e2de; --abb-on-a3: #262625;
@@ -32,3 +33,18 @@ html[data-alt="zebra-finch"] {
 
   & [data-abb~="art"] { background-image: url("art/zebra-finch.svg"); }
 }
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="zebra-finch"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #161615; --abb-ink: #f0f0ef; --abb-primary: #bebebc; --abb-surface: #242423;
+  --abb-a2: #f04e12; --abb-a1: #565552; --abb-a3: #e3e2de; --abb-secondary: #393836;
+  --abb-muted: #bfbeba; --abb-link: #b1b1b0; --abb-line: #65635e; --abb-on-primary: #171614;
+  --abb-on-secondary: #f8f8f7; --abb-on-a1: #ffffff; --abb-on-a2: #1c0a02; --abb-on-a3: #262625;
+  --abb-box-border: 1px solid #65635e;
+  --abb-box-rule: 1px solid #65635e;
+  --abb-box-hot: #f0f0ef;
+  --abb-box-on-hot: #242423;
+  & [data-abb~="art"] { background-image: url("art/zebra-finch.alt.svg"); }
+}
+/* altALT:end */
