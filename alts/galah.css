@@ -1,0 +1,43 @@
+/* AltBB ALT
+   id: galah
+   name: Galah
+   by: CompelX
+   about: A blog from 2008 with "a lot of feelings." Hot pink, highlighter yellow, and Arial, on purpose.
+   license: MIT
+*/
+
+html[data-alt="galah"] {
+  --abb-bg: #ffffff; --abb-surface: #ffffff; --abb-ink: #000000; --abb-muted: #505050; --abb-line: #004dff;
+  --abb-primary: #004dff; --abb-on-primary: #ffffff; --abb-secondary: #dfff00; --abb-on-secondary: #0038c2;
+  --abb-a1: #ff0096; --abb-on-a1: #000000; --abb-a2: #04ff00; --abb-on-a2: #000000; --abb-a3: #04ff00; --abb-on-a3: #000000;
+  --abb-link: #8d00ff;
+  --abb-font-body: Arial, Helvetica, "Liberation Sans", sans-serif;
+  --abb-weight-display: 700; --abb-tracking-display: -0.02em; --abb-leading-display: 0.98; --abb-weight-label: 700;
+  --abb-size-body: 1.125rem; --abb-leading: 1.4; --abb-size-label: 0.875rem;
+  --abb-size-headline: clamp(2.7rem, 7.4vw, 5.9rem); --abb-size-heading: clamp(2rem, 4.4vw, 3.1rem); --abb-size-title: 1.45rem;
+  --abb-border: 1px solid var(--abb-line); --abb-gap: 2.4rem 2rem; --abb-rhythm: clamp(2rem, 5vw, 3.6rem); --abb-card-min: 17rem;
+  --abb-box-border: 2px solid #000000; --abb-box-rule: 2px solid #000000; --abb-box-bg: #ffffff; --abb-box-ink: #000000; --abb-box-font: 700 14px/1 Arial, sans-serif; --abb-box-hot: #04ff00; --abb-box-on-hot: #000000;
+
+  & [data-abb~="mast"] { /* the pink sign over the blue bar */
+    color: #ffffff; background: #004dff; padding-top: 0; border-bottom: 3px solid #dfff00; overflow-x: clip;
+    & [data-abb~="brand"] { flex: 1 0 100%; margin: 0; padding: 0.24em 0 0.16em; font-size: clamp(3rem, 10vw, 6.4rem); line-height: 1; letter-spacing: -0.045em; color: #ffffff; background: #ff0096; box-shadow: 0 0 0 100vmax #ff0096, 0 1px 0 100vmax #ffffff; clip-path: inset(0 -100vmax); }
+    & [data-abb~="nav"] { margin-right: auto; & a { font-size: 1.05rem; } & a:hover, & a[aria-current] { color: #000000; background: #dfff00; text-decoration: none; box-shadow: 0 0 0 0.2em #dfff00; } }
+    & [data-abb~="tagline"] { color: #ffffff; font-weight: 700; font-size: 1.1rem; } }
+  & [data-abb~="lede"] { font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.35; }
+  & [data-abb~="heading"] { color: #000000; }
+  & [data-abb~="card"] { padding: 0; border: 0; }
+  & [data-abb~="title"] { padding: 0.12em 0.2em; color: #0038c2; background: #dfff00; letter-spacing: -0.01em; }
+  & [data-abb~="tag"] { margin: 0 0 0.5em; padding: 0.15em 0.4em; font-size: 0.8125rem; }
+  & :is([data-abb~="text"], [data-abb~="prose"], [data-abb~="foot"], [data-abb~="lede"]) a:hover { color: #000000; background: #04ff00; }
+  & [data-abb~="meta"] { font-size: 0.875rem; }
+  & [data-abb~="aside"] { & [data-abb~="heading"] { color: #d1007b; font-size: 1.3rem; } & a { color: #444444; text-decoration: none; } & a:hover { color: #004dff; } @media (min-width: 52rem) { text-align: right; } }
+  & [data-abb~="button"] { border: 0; font-size: 1.1rem; &:hover { filter: none; color: #000000; background: #04ff00; } }
+  & [data-abb~="quiet"] { color: #000000; background: #dfff00; }
+  & [data-abb~="field"] { border: 2px solid #004dff; }
+  & [data-abb~="quote"] { padding: 0; border: 0; color: #d1007b; font-weight: 700; font-size: 1.5em; line-height: 1.2; }
+  & [data-abb~="note"] { border: 0; }
+  & [data-abb~="table"] th { color: #0038c2; background: #dfff00; padding-left: 0.4em; } & [data-abb~="table"] td { padding-left: 0.35em; }
+  & [data-abb~="foot"] { color: #ffffff; background: #004dff; border-top: 9px solid #ff0096; }
+
+  & [data-abb~="art"] { background-image: url("art/galah.svg"); }
+}

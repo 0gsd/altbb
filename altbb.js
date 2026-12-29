@@ -28,7 +28,8 @@
     ["bowerbird","Bowerbird"],
     ["magpie","Magpie"],
     ["swallow","Swallow"],
-    ["teal","Teal"]
+    ["teal","Teal"],
+    ["galah","Galah"]
   ];
   /* loadout:end */
 

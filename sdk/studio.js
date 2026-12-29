@@ -97,6 +97,7 @@ $("#tools").addEventListener("input", (e) => {
   show();
   if (t === css) read();
 });
+$("#tools").addEventListener("submit", (e) => e.preventDefault());
 $("#from").addEventListener("change", (e) => {
   if (!confirm("Start over from this one? What you have now goes away.")) { e.target.value = e.target.dataset.was; return; }
   e.target.dataset.was = e.target.value; start(e.target.value);

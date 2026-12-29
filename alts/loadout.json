@@ -124,5 +124,11 @@
   "name": "Teal",
   "by": "CompelX",
   "about": "A desktop from 1995. Everything is a window, and every window has a title bar."
+ },
+ {
+  "id": "galah",
+  "name": "Galah",
+  "by": "CompelX",
+  "about": "A blog from 2008 with \"a lot of feelings.\" Hot pink, highlighter yellow, and Arial, on purpose."
  }
 ]

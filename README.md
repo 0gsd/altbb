@@ -6,7 +6,7 @@
 [ (thumbnail) ▾ | + / − ]
 ```
 
-- **ALTs** are the looks. There are 21 to start with, all text, CSS and vectors, each named after a bird.
+- **ALTs** are the looks. There are 22 to start with, all text, CSS and vectors, each named after a bird.
 - **Baluyut Buttons** are the `+` and `−`. When the size isn't 100%, the `/` turns into the number. Click the number and it's 100% again.
 
 It runs from your own server. It has no dependencies, needs no account, sets no cookies unless you ask it to, and sends nothing to anybody. Free, MIT licensed, made by CompelX.
