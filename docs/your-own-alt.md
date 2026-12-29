@@ -1,6 +1,6 @@
 # Make your own ALT
 
-An ALT is one CSS file and one tiny drawing. If you can change a color in CSS, you can make one. Keep it for your own site, or [send it to us](submit.md) and maybe everybody gets it.
+An ALT is one CSS file and one tiny drawing. If you can change a color in CSS, you can make one. Keep it for your own site, or [send it to us](submit.md) and maybe everybody gets it. If we take it, it gets a bird name, and you pick the bird.
 
 ## The quick way {#studio}
 
