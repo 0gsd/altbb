@@ -434,7 +434,7 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", settle); else settle();
 
   window.AltBB = {
-    version: "1.0.0",
+    version: "1.0.1",
     get alt() { return state.alt; },
     get size() { return state.size; },
     get alts() { return alts.map(function (a) { return { id: a.id, name: a.name, css: a.css, thumb: a.thumb }; }); },

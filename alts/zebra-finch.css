@@ -19,7 +19,7 @@ html[data-alt="zebra-finch"] {
   --abb-box-border: 1px solid #c2c0ba; --abb-box-rule: 1px solid #c2c0ba; --abb-box-radius: 6px; --abb-box-font: 500 13px/1 "Hanken Grotesk", sans-serif; --abb-box-hot: #262625; --abb-box-on-hot: #f3f2ef;
 
   & [data-abb~="brand"] { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; &::before { /* the dot */ content: ""; display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.6em; border-radius: 50%; background: var(--abb-a2); } }
-  & [data-abb~="nav"] a { &:hover, &[aria-current] { text-decoration-color: var(--abb-a2); } }
+  & [data-abb~="nav"] a:not(:where([data-abb])) { &:hover, &[aria-current] { text-decoration-color: var(--abb-a2); } }
   & [data-abb~="lede"] { font-size: 1.0625rem; line-height: 1.6; color: var(--abb-muted); }
   & [data-abb~="section"] { @media (min-width: 60rem) { &:has(> [data-abb~="heading"] + *) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0 3rem; & > * { grid-column: 2; } & > [data-abb~="heading"] { grid-column: 1; } } } }
   & [data-abb~="list"] { border-radius: var(--abb-radius); overflow: hidden; background: var(--abb-line); border: 1px solid var(--abb-line); }

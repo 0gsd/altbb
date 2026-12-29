@@ -81,10 +81,10 @@ html[data-alt] {
   & [data-abb~="nav"] {
     & ul, & ol { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
     & li { margin: 0; padding: 0; }
-    & a { color: inherit; font: var(--abb-weight-label) var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); text-decoration: none; padding: 0.3rem 0; }
-    & a:hover, & a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+    & a:not(:where([data-abb])) { color: inherit; font: var(--abb-weight-label) var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); text-decoration: none; padding: 0.3rem 0; }
+    & a:not(:where([data-abb])):hover, & a:not(:where([data-abb]))[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
   }
-  & [data-abb~="foot"] { border-top: var(--abb-border); font-size: 0.92em; & a { color: inherit; } }
+  & [data-abb~="foot"] { border-top: var(--abb-border); font-size: 0.92em; & a:not(:where([data-abb])) { color: inherit; } }
 
   /* the opening block. If it holds an art slot, words and art sit side by side when there's room. */
   & [data-abb~="hero"] {
@@ -118,8 +118,8 @@ html[data-alt] {
   & [data-abb~="title"] {
     margin: 0; color: inherit; font: var(--abb-weight-display) var(--abb-size-title)/1.18 var(--abb-font-display);
     letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display);
-    & a { color: inherit; text-decoration: none; }
-    & a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+    & a:not(:where([data-abb])) { color: inherit; text-decoration: none; }
+    & a:not(:where([data-abb])):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
   }
   & [data-abb~="text"] { margin: 0.6em 0 0; color: inherit; }
   & [data-abb~="meta"] { margin: 0.8em 0 0; color: var(--abb-muted); font: 400 var(--abb-size-label)/1.4 var(--abb-font-label); letter-spacing: var(--abb-tracking-label); text-transform: var(--abb-case-label); }
@@ -147,16 +147,16 @@ html[data-alt] {
     &::placeholder { color: var(--abb-muted); opacity: 1; }
   }
 
-  /* running text */
+  /* running text. Plain tags are dressed here; anything with a hook of its own keeps its own design. */
   & [data-abb~="prose"] {
     max-width: var(--abb-measure);
     & > :first-child { margin-top: 0; }
     & p, & ul, & ol, & dl, & pre, & table, & blockquote { margin: 0 0 1em; }
     & ul, & ol { padding-left: 1.4em; }
     & li { margin: 0.25em 0; }
-    & h2, & h3, & h4 { margin: 1.5em 0 0.5em; font-family: var(--abb-font-display); font-weight: var(--abb-weight-display); line-height: 1.15; letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); }
-    & h2 { font-size: 1.6rem; } & h3 { font-size: 1.25rem; } & h4 { font-size: 1.05rem; }
-    & a { color: var(--abb-link); }
+    & h2:not(:where([data-abb])), & h3:not(:where([data-abb])), & h4:not(:where([data-abb])) { margin: 1.5em 0 0.5em; font-family: var(--abb-font-display); font-weight: var(--abb-weight-display); line-height: 1.15; letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); }
+    & h2:not(:where([data-abb])) { font-size: 1.6rem; } & h3:not(:where([data-abb])) { font-size: 1.25rem; } & h4:not(:where([data-abb])) { font-size: 1.05rem; }
+    & a:not(:where([data-abb])) { color: var(--abb-link); }
   }
   & :is([data-abb~="prose"], [data-abb~="note"], [data-abb~="text"]) code { font: 0.9em var(--abb-font-code); }
   & [data-abb~="code"] {
@@ -164,7 +164,7 @@ html[data-alt] {
     font: 400 0.9rem/1.55 var(--abb-font-code); text-transform: none; letter-spacing: 0; tab-size: 2; & code { font: inherit; color: inherit; background: none; padding: 0; }
   }
   & [data-abb~="quote"] { margin: 1.5em 0; padding: 0 0 0 1.1em; color: inherit; border: 0; border-left: 5px solid var(--abb-a2); font-size: 1.2em; line-height: 1.4; & p { margin: 0 0 0.4em; } }
-  & [data-abb~="note"] { margin: 0 0 1.5em; padding: 1em 1.2em; color: var(--abb-on-secondary); background: var(--abb-secondary); border: var(--abb-border); border-radius: min(var(--abb-radius), 1.2rem); & a { color: inherit; } }
+  & [data-abb~="note"] { margin: 0 0 1.5em; padding: 1em 1.2em; color: var(--abb-on-secondary); background: var(--abb-secondary); border: var(--abb-border); border-radius: min(var(--abb-radius), 1.2rem); & a:not(:where([data-abb])) { color: inherit; } }
   & [data-abb~="table"] {
     width: 100%; margin: 0 0 1.5em; border-collapse: collapse; font-size: 0.96em; background: none;
     & th, & td { padding: 0.55em 0.75em 0.55em 0; text-align: left; vertical-align: top; border: 0; border-bottom: var(--abb-border); color: inherit; background: none; }

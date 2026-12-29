@@ -21,7 +21,7 @@ html[data-alt="nightjar"] {
 
   & [data-abb~="mast"] { background: var(--abb-secondary); padding-block: 0.6rem; }
   & [data-abb~="brand"] { color: var(--abb-primary); font-size: 1.35rem; }
-  & [data-abb~="nav"] a { &:hover, &[aria-current] { text-decoration: none; background: var(--abb-a1); color: var(--abb-on-a1); box-shadow: 0.35rem 0 0 var(--abb-a1), -0.35rem 0 0 var(--abb-a1); } }
+  & [data-abb~="nav"] a:not(:where([data-abb])) { &:hover, &[aria-current] { text-decoration: none; background: var(--abb-a1); color: var(--abb-on-a1); box-shadow: 0.35rem 0 0 var(--abb-a1), -0.35rem 0 0 var(--abb-a1); } }
   & [data-abb~="headline"] { color: var(--abb-a1); }
   & [data-abb~="lede"] { font-size: 1.75rem; line-height: 1.12; }
   & [data-abb~="heading"] { color: var(--abb-a2); &::after { /* a row of blocks */ content: ""; display: block; height: 8px; margin-top: 0.5rem; background: repeating-linear-gradient(90deg, var(--abb-a2) 0 8px, transparent 8px 16px); } }

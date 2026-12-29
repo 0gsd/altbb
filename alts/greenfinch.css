@@ -24,14 +24,14 @@ html[data-alt="greenfinch"] {
   & :is([data-abb~="hero"], [data-abb~="section"], [data-abb~="mast"], [data-abb~="foot"]) { padding-inline: max(2rem, (100% - var(--abb-width)) / 2); }
   & [data-abb~="brand"] { font-size: 1rem; padding: 0 0.5ch; margin-right: 0; color: var(--abb-on-primary); background: var(--abb-ink); }
   & [data-abb~="mast"] { &:not(:has(> [data-abb~="nav"])) [data-abb~="brand"] { margin-right: auto; } & [data-abb~="nav"] { margin-right: auto; } }
-  & [data-abb~="nav"] a { text-decoration: underline; &::before { content: "--"; } &:hover, &[aria-current] { color: var(--abb-on-primary); background: var(--abb-ink); text-decoration: none; } }
+  & [data-abb~="nav"] a:not(:where([data-abb])) { text-decoration: underline; &::before { content: "--"; } &:hover, &[aria-current] { color: var(--abb-on-primary); background: var(--abb-ink); text-decoration: none; } }
   & [data-abb~="hero"] { &:has(> [data-abb~="art"]) { @media (min-width: 52rem) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } } }
   & [data-abb~="headline"] { &::before { content: "$ cat README\A"; white-space: pre; font-weight: 400; color: var(--abb-muted); } }
   & [data-abb~="lede"] { margin-top: 0; font-size: 1rem; line-height: 1.65; }
   & [data-abb~="heading"] { display: flex; gap: 1ch; margin-bottom: 1.65rem; line-height: 1.65; &::before { content: "#"; font-weight: 400; margin-right: 0; } &::after { content: ""; flex: 1; border-bottom: 1px dashed; translate: 0 -0.75em; } }
   & [data-abb~="list"] { grid-template-columns: minmax(0, 1fr); }
   & [data-abb~="card"] { padding: 0 0 0 2.4ch; border: 0; border-left: 1px solid; margin-left: 0.6ch; &::before { content: ""; position: absolute; left: 0; top: 0.82rem; width: 1.6ch; border-top: 1px solid; } }
-  & [data-abb~="title"] { line-height: 1.65; & a { text-decoration: underline; &::after { content: " ->"; color: var(--abb-link); font-weight: 400; display: inline-block; white-space: pre; } &:hover { color: var(--abb-on-primary); background: var(--abb-ink); } } }
+  & [data-abb~="title"] { line-height: 1.65; & a:not(:where([data-abb])) { text-decoration: underline; &::after { content: " ->"; color: var(--abb-link); font-weight: 400; display: inline-block; white-space: pre; } &:hover { color: var(--abb-on-primary); background: var(--abb-ink); } } }
   & [data-abb~="text"], & [data-abb~="meta"] { margin-top: 0; line-height: 1.65; }
   & [data-abb~="tag"] { float: right; margin: 0 0 0 2ch; padding: 0 0.5ch; line-height: 1.65; font-size: 1rem; &::before { content: "["; } &::after { content: "]"; } }
   & [data-abb~="card"]:nth-child(even) [data-abb~="tag"] { color: var(--abb-on-a2); background: var(--abb-a2); }

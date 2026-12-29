@@ -23,7 +23,7 @@ html[data-alt="teal"] {
   & [data-abb~="page"] { background: conic-gradient(#5ba6a2 25%, transparent 0 50%, #5ba6a2 0 75%, transparent 0) 0 0 / 4px 4px, var(--abb-bg); }
   & [data-abb~="mast"] { padding: 0.35rem 0.7rem; background: var(--abb-surface); box-shadow: var(--raise); gap: 0.3rem 1rem; }
   & [data-abb~="brand"] { font-size: 0.9375rem; margin-right: 0; } & [data-abb~="mast"]:not(:has(> [data-abb~="nav"])) [data-abb~="brand"] { margin-right: auto; }
-  & [data-abb~="nav"] { margin-right: auto; & ul { gap: 0; } & a { display: block; padding: 0.3rem 0.65rem; } & a:hover, & a[aria-current] { color: var(--abb-on-a1); background: var(--abb-a1); text-decoration: none; } }
+  & [data-abb~="nav"] { margin-right: auto; & ul { gap: 0; } & a:not(:where([data-abb])) { display: block; padding: 0.3rem 0.65rem; } & a:not(:where([data-abb])):hover, & a:not(:where([data-abb]))[aria-current] { color: var(--abb-on-a1); background: var(--abb-a1); text-decoration: none; } }
   & :is([data-abb~="card"], [data-abb~="prose"]) { padding: 2.6rem 1.1rem 1.1rem; background: linear-gradient(#fff, #fff) padding-box content-box, var(--abb-surface); box-shadow: var(--raise), 3px 3px 0 #00000042; }
   & [data-abb~="card"] { background: var(--keys) right 8px top 9px no-repeat, var(--bar) 4px 4px / calc(100% - 8px) 1.65rem no-repeat, linear-gradient(#fff, #fff) 6px 2.25rem / calc(100% - 12px) calc(100% - 2.65rem) no-repeat, var(--abb-surface); padding: 0 1.1rem 1.4rem;
     & [data-abb~="title"] { position: absolute; top: 4px; left: 4px; right: 66px; padding: 0 0.6rem; line-height: 1.65rem; color: var(--abb-on-a1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
