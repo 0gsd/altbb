@@ -869,7 +869,7 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", settle); else settle();
 
   window.AltBB = {
-    version: "1.1.0",
+    version: "1.1.1",
     get alt() { return state.alt; },
     get size() { return state.size; },
     get side() { return state.side; },         // "light" or "dark", or "" when the look only has one

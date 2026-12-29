@@ -24,6 +24,7 @@ html[data-alt="galah"] {
     & [data-abb~="brand"] { flex: 1 0 100%; margin: 0; padding: 0.24em 0 0.16em; font-size: clamp(3rem, 10vw, 6.4rem); line-height: 1; letter-spacing: -0.045em; color: #ffffff; background: #ff0096; box-shadow: 0 0 0 100vmax #ff0096, 0 1px 0 100vmax #ffffff; clip-path: inset(0 -100vmax); }
     & [data-abb~="nav"] { margin-right: auto; & a:not(:where([data-abb])) { font-size: 1.05rem; } & a:not(:where([data-abb])):hover, & a:not(:where([data-abb]))[aria-current] { color: #000000; background: #dfff00; text-decoration: none; box-shadow: 0 0 0 0.2em #dfff00; } }
     & [data-abb~="tagline"] { color: #ffffff; font-weight: 700; font-size: 1.1rem; } }
+  &[data-abb-palette] [data-abb~="brand"] { color: var(--abb-on-a1); } /* white on pink is ours. In a swapped palette, use the pair that always reads */
   & [data-abb~="lede"] { font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.35; }
   & [data-abb~="heading"] { color: #000000; }
   & [data-abb~="card"] { padding: 0; border: 0; }

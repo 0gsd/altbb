@@ -53,6 +53,6 @@ html[data-alt="quetzal"][data-abb-side="light"] {
   --abb-box-rule: 1px solid #fafffa;
   --abb-box-hot: #0a7038;
   --abb-box-on-hot: #eceee9;
-  & [data-abb~="headline"] { color: #f4f4f0; }
+  & [data-abb~="headline"] { color: #f4f4f0; background: linear-gradient(transparent calc(50% - 1.5px), #0a0b0a calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)), linear-gradient(#262a26, #171917 50%, #202420 50%, #1a1d1a); }
 }
 /* altALT:end */
