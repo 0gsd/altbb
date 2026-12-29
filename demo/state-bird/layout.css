@@ -1,0 +1,34 @@
+/* Pocket Lumber's layout: where things go. It stays on whichever ALT somebody picks.
+   Two rules keep it that way. Every selector starts from the id on <html>, so it wins over any ALT.
+   And every color and typeface is an AltBB setting, so ALTs can change them. Check both:
+     node sdk/check.mjs --layout demo/state-bird/layout.css */
+#shop [data-abb~="page"] { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+#shop .rail { display: flex; position: sticky; top: 0; width: auto; height: 100vh; margin: 0; flex-flow: column; align-items: flex-start; text-align: start; gap: 1.6rem; padding: 1.6rem 1.4rem; overflow: auto; }
+#shop .rail > * { order: 0; flex: none; margin: 0; }
+#shop .rail::before, #shop .rail::after { flex: none; align-self: stretch; } /* some ALTs draw a line here */
+#shop .rail [data-abb~="brand"] { margin: 0; font-size: 1.9rem; max-width: 100%; }
+#shop .rail ul { flex-direction: column; gap: 0.7rem; }
+#shop .rail alt-bb { margin-top: auto; }
+#shop main > *, #shop .end { padding: 3rem clamp(1.2rem, 4vw, 3.5rem); }
+#shop .opening { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 2rem; }
+#shop .opening [data-abb~="art"] { width: 100%; margin: 0; aspect-ratio: 4 / 3; }
+#shop .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.6rem 0 0; }
+
+/* the shelf: boards, each longer than the last */
+#shop .boards { display: flex; flex-direction: column; gap: 1rem; }
+#shop .boards > * { display: block; margin: 0; width: calc(70% + var(--n) * 10%); }
+/* The grid is on a plain element inside the card, so an ALT can still put its own trim and padding on the card. */
+#shop .plank { display: grid; grid-template-columns: 5rem minmax(0, 1.1fr) minmax(0, 2fr) auto; gap: 0.4rem 1.4rem; align-items: baseline; }
+#shop .plank > * { grid-row: 1; } /* only where it goes. Its margins and position are the ALT's: Teal moves the title up into a title bar */
+#shop .plank > :nth-child(1) { grid-column: 1; } #shop .plank > :nth-child(2) { grid-column: 2; } #shop .plank > :nth-child(3) { grid-column: 3; } #shop .plank > :nth-child(4) { grid-column: 4; }
+#shop .boards > :nth-child(1) { --n: 0; } #shop .boards > :nth-child(2) { --n: 1.5; } #shop .boards > :nth-child(3) { --n: 3; }
+#shop .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
+#shop .end { grid-column: 2; }
+
+@media (max-width: 54rem) {
+  #shop [data-abb~="page"] { display: block; }
+  #shop .rail { position: static; height: auto; flex-flow: row wrap; align-items: center; border-inline: 0; }
+  #shop .rail ul { flex-direction: row; gap: 0.4rem 1rem; } #shop .rail alt-bb { margin: 0; }
+  #shop .opening, #shop .two { grid-template-columns: minmax(0, 1fr); }
+  #shop .boards > * { width: 100%; } #shop .plank { grid-template-columns: minmax(0, 1fr); } #shop .plank > :nth-child(n) { grid-area: auto; }
+}

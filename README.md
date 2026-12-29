@@ -50,8 +50,20 @@ WordPress, Shopify, Squarespace, Next.js and the rest are in [docs/install.md](d
 | [Install](docs/install.md) | Steps for about twenty kinds of hosting |
 | [Hooks](docs/hooks.md) | Connect ALTs to your page: attributes, selectors, CSS, JavaScript |
 | [Settings](docs/settings.md) | Starting look, leaving ALTs out, light and dark, sizes, remembering |
+| [State Bird](docs/state-bird.md) | Your site's own look, with every ALT still working |
 | [Make your own ALT](docs/your-own-alt.md) | The SDK: a starter, a checker and a Studio |
 | [Send us your ALT](docs/submit.md) | How one gets into the DeefALT Loadout |
+| [The spec](docs/spec.md) | What AltBB promises, exactly |
+
+## Keeping your own look
+
+Make your design an ALT, tell AltBB it's your State Bird, and it's the one people land on:
+
+```html
+<script src="/altbb/altbb.js" data-state-bird="/looks/our-look.css"></script>
+```
+
+There's a whole sample in `demo/state-bird/`.
 
 ## Leaving ALTs out
 
@@ -65,6 +77,6 @@ It's made for current Chrome, Edge, Safari and Firefox. In browsers without CSS 
 
 ## What's in here
 
-`altbb.js` is the box. `palette.js` is the part that works out palettes and dark sides, and `tools/build.mjs` copies it into `altbb.js`. `altbb.css` turns settings into a design for the hooks. `alts/` has the looks, `fonts/` the typefaces they use, `maps/` the hook maps for common themes, `demo/` a sample page, and `sdk/` the tools for making your own. `tools/build.mjs` rewrites the lists inside `altbb.js` after you add or remove an ALT.
+`altbb.js` is the box. `palette.js` is the part that works out palettes and dark sides, and `tools/build.mjs` copies it into `altbb.js`. `altbb.css` turns settings into a design for the hooks. `alts/` has the looks, `fonts/` the typefaces they use, `maps/` the hook maps for common themes, `demo/` two sample pages, and `sdk/` the tools for making your own. `tools/build.mjs` rewrites the lists inside `altbb.js` after you add or remove an ALT.
 
 The code and the ALTs are [MIT](LICENSE). The fonts have [their own open licenses](fonts/README.md).

@@ -118,7 +118,7 @@ The second value is what you get when no ALT is on. You can also aim at one ALT:
 html[data-alt="nightjar"] .price { text-shadow: 0 0 8px currentColor; }
 ```
 
-Or at one side: `html[data-abb-side="dark"]`. Or at a size, if something needs help when it's big: `html[data-abb-size="150"]`. That attribute is only there when the size isn't 100%.
+Or at one side: `html[data-abb-side="dark"]`. Or at a size, if something needs help when it's big: `html[data-abb-size="150"]`. That attribute is only there when the size isn't 100%. `html[data-abb-state-bird]` is there while your [State Bird](state-bird.md) is on.
 
 | Property | What it is |
 |---|---|
@@ -146,8 +146,10 @@ AltBB.size;                      // 100
 AltBB.side;                      // "light" or "dark"
 AltBB.system;                    // true while it follows the visitor's system
 AltBB.palette;                   // "" or the name of a swapped palette, like "triad-212"
-AltBB.alts;                      // [{ id, name, side, css, thumb }, ...]
+AltBB.alts;                      // [{ id, name, side, stateBird, css, thumb }, ...]
+AltBB.stateBird;                 // the id of your State Bird, or ""
 
+AltBB.set("state-bird");         // back to your own look
 AltBB.set("nightjar");           // a promise. It settles once the ALT is loaded and on.
 AltBB.resize(120);
 AltBB.reset();                   // back to 100%

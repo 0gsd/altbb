@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" id="shop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Lumber: a site with a State Bird</title>
+<meta name="description" content="A sample site with its own layout and its own look, where every AltBB look still works.">
+<link rel="stylesheet" href="layout.css">
+<script src="../../altbb.js" data-state-bird="pocket-lumber.css"></script>
+</head>
+<body data-abb="page">
+<header class="rail" data-abb="mast">
+  <a data-abb="brand" href="#top">Pocket Lumber</a>
+  <nav data-abb="nav" aria-label="Main"><ul><li><a href="#shelf" aria-current="page">Shelf</a></li><li><a href="#how">How it works</a></li><li><a href="#ask">Ask</a></li></ul></nav>
+  <alt-bb></alt-bb>
+</header>
+<main id="top">
+  <section class="opening" data-abb="hero">
+    <div>
+      <p data-abb="meta">A made-up shop with a State Bird</p>
+      <h1 data-abb="headline">Very small planks</h1>
+      <p data-abb="lede">This layout is the shop's own, and so is the look it opens in. Pick another ALT and the rail, the boards and everything else stay where they are.</p>
+      <p class="go"><a data-abb="button" href="#shelf">See the shelf</a> <a data-abb="button quiet" href="https://use.altbb.org/state-bird">Make your own</a></p>
+    </div>
+    <div data-abb="art" aria-hidden="true"></div>
+  </section>
+  <section data-abb="section" id="shelf">
+    <h2 data-abb="heading">On the shelf</h2>
+    <div class="boards" data-abb="list">
+      <article data-abb="card"><div class="plank"><p data-abb="tag">Pine</p><h3 data-abb="title"><a href="#ask">The Two by Four</a></h3><p data-abb="text">Two millimeters by four millimeters. It's a joke, but it's also a plank.</p><p data-abb="meta">12 in a bundle</p></div></article>
+      <article data-abb="card"><div class="plank"><p data-abb="tag">Oak</p><h3 data-abb="title"><a href="#ask">A Beam, Sort Of</a></h3><p data-abb="text">Holds up a bookmark. Holds up a whole shelf, if the shelf is for ants.</p><p data-abb="meta">Sold one at a time</p></div></article>
+      <article data-abb="card"><div class="plank"><p data-abb="tag">Birch</p><h3 data-abb="title"><a href="#ask">Plywood, Technically</a></h3><p data-abb="text">Three layers, one glue, zero splinters so far. We keep checking.</p><p data-abb="meta">6 in a bundle</p></div></article>
+    </div>
+  </section>
+  <div class="two" data-abb="section">
+    <section id="how"><h2 data-abb="heading">How it works</h2><div data-abb="prose"><p>You pick some wood. We put it in an envelope, because it <a href="#ask">fits in an envelope</a>. That's the whole business.</p><p data-abb="note">None of this is for sale.</p></div></section>
+    <section id="ask"><h2 data-abb="heading">Ask us something</h2><form onsubmit="return false"><label data-abb="label" for="q">Your question</label><input data-abb="field" id="q" placeholder="Is it real wood?"><p class="go"><button data-abb="button" type="submit">Ask it</button></p></form></section>
+  </div>
+</main>
+<footer class="end" data-abb="foot"><p>Pocket Lumber is not a real shop. <a href="https://altbb.org">AltBB</a> is a real thing.</p></footer>
+</body>
+</html>

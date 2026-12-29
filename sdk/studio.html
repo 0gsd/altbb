@@ -21,6 +21,8 @@
       <label>Name <input id="name" maxlength="30"></label>
       <label>Made by <input id="by" maxlength="60" placeholder="You, or whatever you go by"></label>
       <label>About it, in one sentence <input id="about" maxlength="140"></label>
+      <label class="tick"><input type="checkbox" id="bird"> This is my site's State Bird</label>
+      <div id="birdnote" hidden><p>That's the look your own site opens in. It can use your own fonts and pictures, and you don't submit it. Put both files on your site, then add this. <a href="https://use.altbb.org/state-bird" target="_blank" rel="noopener">How it works</a></p><code id="birdline"></code></div>
     </fieldset>
     <fieldset><legend>Color</legend>
       <div class="sides"><div role="group" aria-label="Side"><button type="button" data-side="light" aria-pressed="true">Light</button><button type="button" data-side="dark" aria-pressed="false">Dark</button></div><button type="button" id="again" hidden>Work it out again</button></div>
@@ -57,6 +59,7 @@
   <section id="stage" aria-label="Preview">
     <div id="bar">
       <div role="group" aria-label="Preview width"><button type="button" data-w="" aria-pressed="true">Wide</button><button type="button" data-w="390" aria-pressed="false">Phone</button></div>
+      <label>Page <select id="page"><option value="demo/index.html">Sample page</option><option value="demo/state-bird/index.html">A shop with its own layout</option></select></label>
       <button type="button" id="getcss">Download CSS</button><button type="button" id="getsvg">Download thumbnail</button><button type="button" id="submit" class="go">Submit it to AltBB</button>
     </div>
     <div id="check" role="status"></div>

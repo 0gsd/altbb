@@ -13,11 +13,13 @@ Settings are attributes on the script tag. All of them are optional.
 
 | Setting | What it does |
 |---|---|
-| `data-default` | The ALT every visit starts with. It's `kingfisher` unless you say otherwise. |
+| `data-default` | The ALT every visit starts with. Without it, that's your State Bird, or `kingfisher` if you don't have one. |
+| `data-state-bird` | Your site's own look, by path: `data-state-bird="/looks/our-look.css"`. It goes first in the menu and every visit starts there. [How to make one](state-bird.md). |
+| `data-state-bird-name` | What the menu calls it. Without this, `our-look.css` is "Our Look". |
 | `data-exclude` | ALTs to leave out: `data-exclude="teal, coot"` |
 | `data-alts` | Only these, in this order: `data-alts="robin, woodpecker, shoebill"` |
 | `data-add` | ALTs of your own, by path: `data-add="/looks/my-alt.css"` |
-| `data-own` | Adds your site's own design to the menu, under the name you give it: `data-own="Our look"`. It becomes the starting look unless `data-default` says something else. |
+| `data-own` | Adds your site's own design to the menu, under the name you give it: `data-own="Our look"`. It becomes the starting look unless `data-default` or a State Bird says something else. |
 
 New ALTs join the DeefALT Loadout now and then, and they show up when you update your copy. If you'd rather approve each one, use `data-alts`, because it never grows on its own.
 
@@ -29,7 +31,6 @@ The [gallery](https://altbb.org/gallery) will write these lines for you: untick 
 |---|---|
 | `data-place` | Where the box goes if there's no `<alt-bb>` in your HTML: a selector like `.site-header`, or `corner`, or `none`. It's `corner` unless you say otherwise. |
 | `data-map` | A ready-made [hook map](hooks.md#maps) |
-
 | `data-hide` | Color controls to leave out of the menu: `palette`, `side` or `system`. `data-hide="palette, side"` takes out the whole row, because Follow System goes with `side`. |
 
 You can restyle the box itself with `--abb-box-bg`, `--abb-box-ink`, `--abb-box-line`, `--abb-box-border`, `--abb-box-rule`, `--abb-box-radius`, `--abb-box-shadow`, `--abb-box-font`, `--abb-box-hot` and `--abb-box-on-hot`. Or reach in with `alt-bb::part(box)`. The parts are `box`, `pick`, `size`, `now`, `menu` and `tint` (the row of color controls).
@@ -74,4 +75,4 @@ If your site needs people's consent before storing things, that's yours to handl
 
 ## Links that arrive dressed {#links}
 
-Add `?alt=robin` to any page's address and it opens in that ALT, as long as it's one you offer. `?side=dark` picks the side, and `?alt=robin&side=dark` does both.
+Add `?alt=robin` to any page's address and it opens in that ALT, as long as it's one you offer. `?alt=state-bird` is your own look, whatever it's called. `?side=dark` picks the side, and `?alt=robin&side=dark` does both.

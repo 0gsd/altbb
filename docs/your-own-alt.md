@@ -2,6 +2,8 @@
 
 An ALT is one CSS file and one tiny drawing. If you can change a color in CSS, you can make one. Keep it for your own site, or [send it to us](submit.md) and maybe everybody gets it. If we take it, it gets a bird name, and you pick the bird.
 
+If it's meant to be your site's main look, make it your [State Bird](state-bird.md).
+
 ## The quick way {#studio}
 
 Open the [Studio](https://use.altbb.org/studio). Pick an ALT to start from, change the colors and type, watch it happen on a sample page, and download the two files. Nothing you do there leaves your browser until you decide to submit it.

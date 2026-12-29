@@ -1,0 +1,41 @@
+/* AltBB ALT
+   id: pocket-lumber
+   name: Pocket Lumber
+   by: Pocket Lumber
+   about: The shop's own look. Pale blue-violet, pine boards, and paint on the cut ends.
+   license: MIT
+*/
+@font-face { font-family: "Kumbh Sans"; src: url("../../fonts/kumbh-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* This is a State Bird: colors, type and trim for one site. Where things go is in layout.css, which stays on for every ALT. */
+html[data-alt="pocket-lumber"] {
+  --abb-side: light;
+  --abb-bg: #ccd2f7; --abb-surface: #f8edd2; --abb-ink: #1f1740; --abb-muted: #4a4270; --abb-line: #1f1740; --abb-link: #3a2496;
+  --abb-primary: #1f1740; --abb-on-primary: #f8edd2; --abb-secondary: #1f1740; --abb-on-secondary: #f8edd2;
+  --abb-a1: #ff6a3d; --abb-on-a1: #1f1740; --abb-a2: #3a2496; --abb-on-a2: #ffffff; --abb-a3: #f3b63f; --abb-on-a3: #1f1740;
+  --abb-font-body: "Kumbh Sans", "Avenir Next", sans-serif; --abb-font-label: "JetBrains Mono", ui-monospace, monospace; --abb-font-code: var(--abb-font-label);
+  --abb-weight-display: 800; --abb-tracking-display: -0.035em; --abb-leading-display: 0.98; --abb-border: 2px solid var(--abb-line); --abb-radius: 3px;
+  --abb-box-bg: #f8edd2; --abb-box-ink: #1f1740; --abb-box-border: 2px solid #1f1740; --abb-box-rule: 2px solid #1f1740; --abb-box-hot: #f3b63f; --abb-box-on-hot: #1f1740;
+
+  & [data-abb~="mast"] { background: var(--abb-surface); border-right: var(--abb-border); }
+  /* painted ends, so you can tell the boards apart in the rack */
+  & [data-abb~="card"] { border-right: 1.4rem solid var(--abb-a1); &:nth-child(3n + 2) { border-right-color: var(--abb-a3); } &:nth-child(3n) { border-right-color: var(--abb-a2); } }
+  & [data-abb~="tag"] { background: none; color: var(--abb-muted); padding: 0; }
+  & [data-abb~="art"] { background-image: url("rack.svg"); }
+}
+
+/* altALT:start. The same look on its dark side. */
+html[data-alt="pocket-lumber"][data-abb-side="dark"] {
+  --abb-side: dark;
+  --abb-bg: #11132d; --abb-ink: #efeefe; --abb-primary: #bbb7ec; --abb-surface: #1e213d;
+  --abb-a2: #b4b6fc; --abb-a1: #ff6a3d; --abb-a3: #f3b63f; --abb-secondary: #37305c;
+  --abb-muted: #bdb6ec; --abb-link: #a6a7fb; --abb-line: #d6d4f1; --abb-on-primary: #1d1502;
+  --abb-on-secondary: #f8edd2; --abb-on-a1: #1f1740; --abb-on-a2: #161616; --abb-on-a3: #1f1740;
+  --abb-box-bg: #1e213d;
+  --abb-box-ink: #efeefe;
+  --abb-box-border: 2px solid #efeefe;
+  --abb-box-rule: 2px solid #efeefe;
+  --abb-box-on-hot: #11132d;
+}
+/* altALT:end */

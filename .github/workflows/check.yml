@@ -10,4 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node sdk/check.mjs alts/*.css sdk/starter.css
+      - run: node sdk/check.mjs --state-bird demo/state-bird/pocket-lumber.css && node sdk/check.mjs --layout demo/state-bird/layout.css
       - run: node tools/build.mjs && git diff --exit-code

@@ -288,10 +288,12 @@
 
   // which ALTs are on offer --------------------------------------------------
 
-  var alts = [];
+  var alts = [], home = ""; // home is the State Bird: this site's own look, if it has one
 
   function aSide(text) { return text === "dark" || text === "light" ? text : ""; }
-  function find(id) { for (var i = 0; i < alts.length; i++) if (alts[i].id === id) return alts[i]; return null; }
+  function find(id) {
+    if (id === "state-bird") id = home; // so ?alt=state-bird works on any site with one
+    for (var i = 0; i < alts.length; i++) if (alts[i].id === id) return alts[i]; return null; }
   function title(id) { return id.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" "); }
 
   function fromFile(path) {
@@ -311,7 +313,15 @@
     alts = all.filter(function (a) { return not.indexOf(a.id) < 0; });
     words(opt("add", "")).forEach(function (path) { alts.push(fromFile(path)); });
     var own = opt("own", null);
-    if (own !== null || opt("default", "") === OWN) alts.unshift({ id: OWN, name: own || "Original", css: null, thumb: null, side: aSide(opt("own-side", "")) });
+    var bird = opt("state-bird", "");
+    if (own !== null || opt("default", "") === OWN || bird === OWN) alts.unshift({ id: OWN, name: own || "Original", css: null, thumb: null, side: aSide(opt("own-side", "")) });
+    if (bird) { // it comes first, and data-alts and data-exclude don't touch it
+      var it = bird === OWN ? alts.shift() : all.filter(function (a) { return a.id === bird; })[0] || fromFile(bird); // your file, "own", or one from the loadout
+      it.name = opt("state-bird-name", "") || it.name;
+      it.stateBird = true;
+      home = it.id;
+      alts = [it].concat(alts.filter(function (a) { return a.id !== it.id; }));
+    }
   })();
 
   // remembering, only if asked ------------------------------------------------
@@ -373,6 +383,7 @@
 
   function wear(id) {
     if (id === OWN) root.removeAttribute("data-alt"); else root.setAttribute("data-alt", id);
+    if (home && id === home) root.setAttribute("data-abb-state-bird", ""); else root.removeAttribute("data-abb-state-bird");
     state.alt = id;
     face(find(id));
   }
@@ -531,6 +542,7 @@
   function setAlt(id) {
     var a = find(id), mine = ++turn;
     if (!a) return Promise.reject(new Error("AltBB has no ALT called " + id));
+    id = a.id;
     if (id === state.alt) return Promise.resolve(id);
     return load(a).then(function () {
       if (mine === turn) { undress(); state.palette = ""; wear(id); fit(); tell("alt"); } // a slower, older pick never overrules a newer one
@@ -619,6 +631,9 @@
     "@media(prefers-reduced-motion:reduce){.swap,.side svg{transition:none}}",
     "[role=option]{display:flex;align-items:center;gap:9px;padding:6px 8px;min-height:36px;cursor:pointer;border-radius:min(var(--r),9px);outline:0}",
     "[role=option]>span{overflow-wrap:anywhere}",
+    // the State Bird gets the whole first row
+    ".home{grid-column:1/-1;margin-bottom:4px}.home small{font-size:.8em;font-weight:inherit;white-space:nowrap}[role=option].home:not([aria-selected=true]):not(:hover){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent)}",
+    "[role=option].home:focus-visible{box-shadow:inset 0 0 0 1px var(--bg)}",
     "[role=option] img{flex:none}",
     "[role=option]:hover,[role=option][aria-selected=true]{background:var(--hot);color:var(--on-hot)}",
     "[role=option][aria-selected=true]::after{content:'\\2713';margin-left:auto}",
@@ -689,6 +704,7 @@
         var o = make("div", { role: "option", tabindex: "-1", "data-id": a.id, "aria-selected": String(a.id === state.alt) }, list);
         picture(a, o);
         make("span", { text: a.name }, o);
+        if (a.stateBird) { o.className = "home"; make("small", { text: "State Bird" }, o); }
       });
     }
 
@@ -761,8 +777,9 @@
       }
       if (i < 0) return; // the color controls are plain buttons
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i >= 0) choose(list[i]); return; }
-      if (e.key === "ArrowDown") to = Math.min(list.length - 1, i + cols);
-      else if (e.key === "ArrowUp") to = Math.max(0, i - cols);
+      var top = list[0] && list[0].className === "home" ? 1 : 0; // a first row with one look in it
+      if (e.key === "ArrowDown") to = i < top ? Math.min(list.length - 1, 1) : Math.min(list.length - 1, i + cols);
+      else if (e.key === "ArrowUp") to = i - cols < top ? (top ? 0 : Math.max(0, i - cols)) : i - cols;
       else if (e.key === "ArrowRight") to = Math.min(list.length - 1, i + 1);
       else if (e.key === "ArrowLeft") to = Math.max(0, i - 1);
       else if (e.key === "Home") to = 0;
@@ -869,13 +886,14 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", settle); else settle();
 
   window.AltBB = {
-    version: "1.1.1",
+    version: "1.2.0",
     get alt() { return state.alt; },
     get size() { return state.size; },
     get side() { return state.side; },         // "light" or "dark", or "" when the look only has one
     get system() { return state.follow; },
     get palette() { return state.palette; },   // "" when the ALT is in its own colors
-    get alts() { return alts.map(function (a) { return { id: a.id, name: a.name, side: a.side || "", css: a.css, thumb: a.thumb }; }); },
+    get stateBird() { return home; },          // the id of this site's own look, or ""
+    get alts() { return alts.map(function (a) { return { id: a.id, name: a.name, side: a.side || "", stateBird: !!a.stateBird, css: a.css, thumb: a.thumb }; }); },
     set: setAlt,
     resize: setSize,
     reset: function () { return setSize(100); },
@@ -886,11 +904,11 @@
     hooks: hooks,
     add: function (a) { // {id, name, css, thumb} or just the path of a .css file
       var it = typeof a === "string" ? fromFile(a) : { id: a.id, name: a.name || title(a.id), css: new URL(a.css, doc.baseURI).href, thumb: a.thumb ? new URL(a.thumb, doc.baseURI).href : null };
-      if (!/^[a-z0-9-]+$/.test(it.id) || it.id === OWN) throw new Error("AltBB: an ALT's id is lowercase letters, digits and hyphens");
+      if (!/^[a-z0-9-]+$/.test(it.id) || it.id === OWN || it.id === "state-bird") throw new Error("AltBB: an ALT's id is lowercase letters, digits and hyphens");
       if (find(it.id)) alts[alts.indexOf(find(it.id))] = it; else alts.push(it);
       return it.id;
     },
-    remove: function (id) { alts = alts.filter(function (a) { return a.id !== id || a.id === state.alt; }); },
+    remove: function (id) { alts = alts.filter(function (a) { return a.id !== id || a.id === state.alt || a.stateBird; }); },
     token: token,
     on: function (fn) { doc.addEventListener("altbb:change", function (e) { fn(e.detail); }); }
   };

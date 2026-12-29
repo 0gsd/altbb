@@ -64,10 +64,11 @@ function show() { // text to preview, thumbnail and checks
   const d = view.contentDocument, el = d?.getElementById("alt");
   if (el) { el.textContent = css.value; d.documentElement.dataset.alt = id; d.documentElement.dataset.abbSide = side || sides(css.value).own; }
   $("#thumbpic").src = "data:image/svg+xml," + encodeURIComponent(thumb.value);
-  const r = check(css.value), bad = [...r.errors, ...checkThumb(thumb.value).errors];
+  const mine = $("#bird").checked, r = check(css.value, { bird: mine }), bad = [...r.errors, ...checkThumb(thumb.value).errors];
+  $("#birdnote").hidden = !mine; $("#submit").hidden = mine; $("#birdline").textContent = `<script src="/altbb/altbb.js" data-state-bird="/looks/${id}.css"></script>`;
   if (taken.includes(id)) bad.unshift(`There's already an ALT called ${id}. Give yours another name.`);
   $("#check").replaceChildren(...(bad.length ? bad.map((t) => ["bad", t]) : [["ok", "Everything checks out."]]).concat(r.warnings.map((t) => ["meh", t])).map(([c, t]) => Object.assign(document.createElement("p"), { className: c, textContent: t })));
-  try { sessionStorage.setItem("altbb-draft", JSON.stringify({ css: css.value, thumb: thumb.value })); } catch { /* fine */ }
+  try { sessionStorage.setItem("altbb-draft", JSON.stringify({ css: css.value, thumb: thumb.value, bird: mine })); } catch { /* fine */ }
   return bad;
 }
 // Light or Dark. The first visit to the other side works one out from the ALT, and then it's yours to change.
@@ -104,6 +105,7 @@ const main = (fn) => { const was = side; side = null; fn(); side = was; }; // ty
 $("#tools").addEventListener("input", (e) => {
   const t = e.target, d = t.dataset;
   if (t.id === "from") return;
+  if (t.id === "bird") { show(); return; }
   if (d.color) put(d.color, t.value);
   else if (d.set) main(() => put(d.set, t.value + (t.type === "range" ? d.unit || "" : "")));
   else if ("font" in d) { if (!t.value) return; main(() => put(d.font, t.value)); tidyFonts(); }
@@ -131,14 +133,19 @@ $("#submit").addEventListener("click", () => {
   else { $("#getcss").click(); setTimeout(() => $("#getsvg").click(), 300); window.open("https://altbb.org/submit", "_blank", "noopener"); }
 });
 
-const [page, list, fontList] = await Promise.all([get("demo/index.html"), get("alts/loadout.json", "json"), get("fonts/fonts.json", "json")]);
+const [list, fontList] = await Promise.all([get("alts/loadout.json", "json"), get("fonts/fonts.json", "json")]);
 fonts = fontList; taken = list.map((a) => a.id);
 $("#from").append(new Option("A plain starter", "starter"), ...list.map((a) => new Option(a.name, a.id))); $("#from").dataset.was = "starter";
 document.querySelectorAll("[data-font]").forEach((s) => s.append(new Option("Something custom", ""), ...Object.entries(PLAIN).map(([n, v]) => new Option(n, v)), ...fonts.map((f) => { const o = new Option(f.family, f.stack); o.dataset.family = f.family; return o; })));
-await new Promise((done) => {
-  view.onload = done;
-  view.srcdoc = page.replace(/<script[\s\S]*?<\/script>/g, "").replace(/ onsubmit="[^"]*"/, "").replace(/<head>/, `<head><base href="${root}demo/"><link rel="stylesheet" href="${root}altbb.css">`).replace(/<\/head>/, '<style id="alt"></style></head>');
-});
-view.contentDocument.addEventListener("click", (e) => { if (e.target.closest("a, button")) e.preventDefault(); });
+async function open(path) { // the page in the preview
+  const page = await get(path);
+  await new Promise((done) => {
+    view.onload = done;
+    view.srcdoc = page.replace(/<script[\s\S]*?<\/script>/g, "").replace(/ onsubmit="[^"]*"/, "").replace(/<head>/, `<head><base href="${root}${path.replace(/[^/]*$/, "")}"><link rel="stylesheet" href="${root}altbb.css">`).replace(/<\/head>/, '<style id="alt"></style></head>');
+  });
+  view.contentDocument.addEventListener("click", (e) => { if (e.target.closest("a, button")) e.preventDefault(); });
+}
+await open($("#page").value);
+$("#page").addEventListener("change", async (e) => { await open(e.target.value); both(); });
 let draft = null; try { draft = JSON.parse(sessionStorage.getItem("altbb-draft")); } catch { /* fine */ }
-if (draft?.css) { css.value = draft.css; thumb.value = draft.thumb || ""; both(); mark(); } else await start("starter");
+if (draft?.css) { $("#bird").checked = !!draft.bird; css.value = draft.css; thumb.value = draft.thumb || ""; both(); mark(); } else await start("starter");
