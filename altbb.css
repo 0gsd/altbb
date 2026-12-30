@@ -103,6 +103,7 @@ html[data-alt] {
     letter-spacing: var(--abb-tracking-display); text-transform: var(--abb-case-display); text-wrap: balance; overflow-wrap: break-word;
   }
   & [data-abb~="lede"] { margin: 1.1em 0 0; max-width: var(--abb-measure); font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; color: inherit; }
+  & [data-abb~="art-off"] { display: none !important; } /* the box writes this when the big pictures are off, which is the usual */
   & [data-abb~="art"] { aspect-ratio: var(--abb-art-ratio); min-height: 0; background: none center / contain no-repeat; }
 
   /* sections, and the list of cards */

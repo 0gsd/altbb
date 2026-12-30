@@ -79,7 +79,7 @@ These are a head start, not a finished job. A theme has opinions of its own, and
 | `hero` | the opening block |
 | `headline` | the biggest words on the page, once |
 | `lede` | the sentence under the headline |
-| `art` | an empty box the ALT draws its own picture in |
+| `art` | an empty box for the ALT's big picture. It stays hidden until you [turn pictures on](settings.md#picture). |
 | `section` | each stretch of the page |
 | `heading` | a section's title |
 | `list` | what holds the cards |

@@ -55,6 +55,10 @@ WordPress, Shopify, Squarespace, Next.js and the rest are in [docs/install.md](d
 | [Send us your ALT](docs/submit.md) | How one gets into the DeefALT Loadout |
 | [The spec](docs/spec.md) | What AltBB promises, exactly |
 
+## The big pictures
+
+Each ALT can draw one big picture. They're off by default. `data-art="on"` shows them, and `data-art="/pictures/{alt}.svg"` shows yours.
+
 ## Keeping your own look
 
 Make your design an ALT, tell AltBB it's your State Bird, and it's the one people land on:

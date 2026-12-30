@@ -107,4 +107,5 @@ Palette swaps need nothing from you. They work best when your rules use the sett
 
 - The [fonts folder](https://github.com/0gsd/altbb/tree/main/fonts) has 24 open-licensed typefaces you can use. Copy the `@font-face` lines from any ALT that uses the one you want, and fix the path if your file lives somewhere else.
 - For your own site, use any font you have a license for.
+- The big picture in the `art` hook only shows on sites that [turn pictures on](settings.md#picture), so your ALT has to look finished without it.
 - Pictures are vectors. Put small ones right in the CSS as `url("data:image/svg+xml,...")`.

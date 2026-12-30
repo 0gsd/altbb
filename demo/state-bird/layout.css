@@ -10,7 +10,8 @@
 #shop .rail ul { flex-direction: column; gap: 0.7rem; }
 #shop .rail alt-bb { margin-top: auto; }
 #shop main > *, #shop .end { padding: 3rem clamp(1.2rem, 4vw, 3.5rem); }
-#shop .opening { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 2rem; }
+#shop .opening { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 2rem; }
+#shop .opening:has(> [data-abb~="art"]) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } /* there's only an art hook when there's a picture */
 #shop .opening [data-abb~="art"] { width: 100%; margin: 0; aspect-ratio: 4 / 3; }
 #shop .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.6rem 0 0; }
 
@@ -29,6 +30,6 @@
   #shop [data-abb~="page"] { display: block; }
   #shop .rail { position: static; height: auto; flex-flow: row wrap; align-items: center; border-inline: 0; }
   #shop .rail ul { flex-direction: row; gap: 0.4rem 1rem; } #shop .rail alt-bb { margin: 0; }
-  #shop .opening, #shop .two { grid-template-columns: minmax(0, 1fr); }
+  #shop .opening:has(> [data-abb~="art"]), #shop .two { grid-template-columns: minmax(0, 1fr); }
   #shop .boards > * { width: 100%; } #shop .plank { grid-template-columns: minmax(0, 1fr); } #shop .plank > :nth-child(n) { grid-area: auto; }
 }

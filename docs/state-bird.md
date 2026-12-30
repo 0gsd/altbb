@@ -95,6 +95,7 @@ You can also name an ALT from the Loadout, like `data-state-bird="robin"`, if on
 ## Good to know {#details}
 
 - `data-exclude` and `data-alts` never remove the State Bird. You can offer it with two other ALTs, or all of them.
+- If your State Bird has a picture in the `art` hook, it always shows. The other ALTs show theirs only if you [turn pictures on](settings.md#picture). When a picture is off, `data-abb="art"` reads `art-off`, so a layout can use `:has(> [data-abb~="art"])` to make room only when there's something to see.
 - `data-default` still wins if you set it. Leave it off and visits start on the State Bird.
 - A visitor who picked something else keeps it, if you use [data-remember](settings.md#remember).
 - `?alt=state-bird` opens any site in its State Bird, whatever that one is called.

@@ -305,7 +305,7 @@
     var only = words(opt("alts", "")), not = words(opt("exclude", ""));
     var all = LOADOUT.map(function (a) {
       var at = base + "alts/" + a[0];
-      return { id: a[0], name: a[1], side: a[2], css: at + ".css", thumb: at + ".svg", altThumb: at + ".alt.svg" };
+      return { id: a[0], name: a[1], side: a[2], ours: true, css: at + ".css", thumb: at + ".svg", altThumb: at + ".alt.svg" };
     });
     if (only.length) {
       all = only.map(function (id) { return all.filter(function (a) { return a.id === id; })[0]; }).filter(Boolean);
@@ -393,6 +393,7 @@
     var home = a && a.side, two = a && (a.id !== OWN || a.side);
     state.side = !two ? "" : state.follow ? (night.matches ? "dark" : "light") : state.pref || home || "";
     if (state.side) root.setAttribute("data-abb-side", state.side); else root.removeAttribute("data-abb-side");
+    hang();
   }
 
   // colors: the other side, and swapped palettes ----------------------------------
@@ -559,7 +560,7 @@
 
   // hooks: name parts of a page by selector instead of editing its HTML ---------
 
-  var maps = [], waiting = false;
+  var maps = [], waiting = false, watching = false;
 
   function stamp() {
     waiting = false;
@@ -567,9 +568,47 @@
       Object.keys(map).forEach(function (role) {
         doc.querySelectorAll(map[role]).forEach(function (el) {
           var has = words(el.getAttribute("data-abb"));
-          if (has.indexOf(role) < 0 && has.indexOf("none") < 0) el.setAttribute("data-abb", has.concat(role).join(" "));
+          if (has.indexOf(role) < 0 && has.indexOf("none") < 0 && !(role === "art" && has.indexOf("art-off") >= 0)) el.setAttribute("data-abb", has.concat(role).join(" "));
         });
       });
+    });
+    hang();
+  }
+
+  function watch() { // parts of the page that arrive later
+    if (watching) return;
+    watching = true;
+    new MutationObserver(function () {
+      if (doc.readyState === "loading") stamp();
+      else if (!waiting) { waiting = true; requestAnimationFrame(stamp); }
+    }).observe(root, { childList: true, subtree: true });
+  }
+
+  // the big picture ----------------------------------------------------------------
+
+  // Every ALT in the loadout has one, and it's off unless data-art says "on" or gives a path to pictures of your own,
+  // like "/pictures/{alt}.svg". A look of the site's own always keeps the picture it came with.
+  // Off means the hook reads "art-off", so every rule about art, in any ALT or on any page, lets go at once.
+  var art = opt("art", "off"), seen = {};
+
+  function hang() {
+    var a = find(state.alt), ours = !!(a && a.ours), url = "", on = !ours || art === "on";
+    if (ours && !on && art !== "off" && art) {
+      url = new URL(art.replace(/\{alt\}/g, a.id).replace(/\{side\}/g, state.side || "light"), doc.baseURI).href;
+      if (!(url in seen)) { // show it once it's here. If there isn't one, that ALT goes without.
+        seen[url] = false;
+        var pic = new Image();
+        pic.onload = function () { seen[url] = true; hang(); };
+        pic.src = url;
+      }
+      on = seen[url];
+    }
+    doc.querySelectorAll("[data-abb~='art'], [data-abb~='art-off']").forEach(function (el) {
+      if (el.firstElementChild) return; // somebody put something in it, so it isn't ours to hide
+      var want = on ? "art" : "art-off", has = words(el.getAttribute("data-abb"));
+      if (has.indexOf(want) < 0) el.setAttribute("data-abb", has.map(function (w) { return w === "art" || w === "art-off" ? want : w; }).join(" "));
+      var back = on && url ? "url(\"" + url + "\")" : "";
+      if (back || el.altbbArt) { el.style.backgroundImage = back; el.altbbArt = !!back; }
     });
   }
 
@@ -582,12 +621,7 @@
     });
     maps.push(ok);
     stamp();
-    if (maps.length === 1) {
-      new MutationObserver(function () { // parts of the page that arrive later
-        if (doc.readyState === "loading") stamp();
-        else if (!waiting) { waiting = true; requestAnimationFrame(stamp); }
-      }).observe(root, { childList: true, subtree: true });
-    }
+    watch();
   }
 
   // the box -----------------------------------------------------------------------
@@ -870,6 +904,7 @@
       if (MAPS[m]) hooks(MAPS[m]); else console.warn("AltBB has no map called " + m + ". It has: " + Object.keys(MAPS).join(", "));
     });
     if (window.AltBBHooks) hooks(window.AltBBHooks);
+    watch();
   })();
 
   function settle() {
@@ -886,7 +921,7 @@
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", settle); else settle();
 
   window.AltBB = {
-    version: "1.2.0",
+    version: "1.3.0",
     get alt() { return state.alt; },
     get size() { return state.size; },
     get side() { return state.side; },         // "light" or "dark", or "" when the look only has one

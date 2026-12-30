@@ -2,7 +2,7 @@
 
 This is what AltBB promises, written down so other people can build on it. The guide is friendlier. This page is for when you need the exact answer.
 
-It describes version 1.2. "Must" means it isn't AltBB without it. "Should" means you'll want a good reason.
+It describes version 1.3. "Must" means it isn't AltBB without it. "Should" means you'll want a good reason.
 
 ## Words {#words}
 
@@ -21,6 +21,7 @@ It describes version 1.2. "Must" means it isn't AltBB without it. "Should" means
 
 - The script must load in `<head>` without `defer` or `async`, so nothing is drawn in the wrong look first.
 - A page should label its parts with the [hooks on the list](hooks.md#list). A part with no hook keeps whatever the page gave it.
+- The `art` hook must go on an empty element. While there's no picture to show, the box changes `art` to `art-off` and hides it.
 - Taking AltBB off a page must leave the page working.
 
 The box keeps these up to date on `<html>`:
@@ -65,6 +66,7 @@ What the Loadout asks for on top of that is in [Send us your ALT](submit.md#rule
 - **The ring** swaps the palette and stays on the same side. Text stays readable. The R puts the ALT's own colors back. A palette has a name, like `triad-212`, and the same name gives the same colors every time.
 - **The square** goes to the other side. From then on, every ALT the visitor tries opens on the side they chose. Until they choose, each ALT opens on the side it was made on.
 - **Follow System** uses the side the visitor's system asks for. It and the square never both rule. Pressing the square while Follow System is on turns it off and goes to the other side. Turning it off by itself stays on the side that's showing.
+- **Big pictures** from the Loadout must be off unless the site turns them on with `data-art`, or gives its own. A look the site brought itself keeps its picture.
 - **The Baluyut Buttons** resize the whole page. At 100% the middle one shows `/`. At any other size it shows the number, and pressing it goes back to 100%.
 - All of it must work from a keyboard and be named for screen readers.
 

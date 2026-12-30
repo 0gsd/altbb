@@ -35,6 +35,19 @@ The [gallery](https://altbb.org/gallery) will write these lines for you: untick 
 
 You can restyle the box itself with `--abb-box-bg`, `--abb-box-ink`, `--abb-box-line`, `--abb-box-border`, `--abb-box-rule`, `--abb-box-radius`, `--abb-box-shadow`, `--abb-box-font`, `--abb-box-hot` and `--abb-box-on-hot`. Or reach in with `alt-bb::part(box)`. The parts are `box`, `pick`, `size`, `now`, `menu` and `tint` (the row of color controls).
 
+## The big picture {#picture}
+
+Every ALT in the Loadout can draw one big picture, like Galah's sunglasses. It goes wherever your page has [the `art` hook](hooks.md#list). It's off unless you ask for it, because it's fun once and then you see it on every site.
+
+| Setting | What it does |
+|---|---|
+| `data-art="on"` | Shows each ALT's own picture |
+| `data-art="/pictures/{alt}.svg"` | Shows yours. `{alt}` turns into the ALT's id, so Galah gets `/pictures/galah.svg` and Robin gets `/pictures/robin.svg`. |
+
+Your pictures can be any kind of image. You don't have to make 22: an ALT without one just goes without. Add `{side}` if you have a light and a dark version, like `/pictures/{alt}-{side}.svg`. The color ring doesn't recolor pictures of yours. Leave `{alt}` out and every ALT gets the same one.
+
+When there's no picture, the hook takes up no room and the words get the whole width. Your [State Bird](state-bird.md) keeps its own picture either way, and so does anything you add with `data-add`.
+
 ## Color: palettes, light and dark {#color}
 
 Open the box and there's a row of controls above the looks. They're the same in every ALT.
